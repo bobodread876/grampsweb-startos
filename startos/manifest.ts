@@ -6,25 +6,44 @@ const BUILD = process.env.BUILD || ''
 const architectures =
   BUILD === 'x86_64' || BUILD === 'aarch64' ? [BUILD] : ['x86_64', 'aarch64']
 
+const grampsDockerTag = 'ghcr.io/gramps-project/grampsweb:25.10.2'
+
 export const manifest = setupManifest({
-  id: 'hello-world',
-  title: 'Hello World',
-  license: 'MIT',
-  wrapperRepo: 'https://github.com/Start9Labs/hello-world-wrapper',
-  upstreamRepo: 'https://github.com/Start9Labs/hello-world',
-  supportSite: 'https://docs.start9.com/',
-  marketingSite: 'https://start9.com/',
-  donationUrl: 'https://donate.start9.com/',
+  id: 'gramps-web',
+  title: 'Gramps Web',
+  license: 'AGPLv3',
+  wrapperRepo: 'https://zlqaokaw5ctxbttex76nvq6ms36sebicucv6basmpwwhgxzjaxmsngid.onion/usr1/gramps-web-startos',
+  upstreamRepo: 'https://github.com/gramps-project/gramps-web',
+  supportSite: 'https://www.grampsweb.org/development/dev/',
+  marketingSite: 'https://www.grampsweb.org/',
+  donationUrl: 'https://www.grampsweb.org/contribute/contribute/',
   docsUrl:
-    'https://github.com/Start9Labs/hello-world-startos/blob/master/instructions.md',
+    'https://github.com/gramps-project/gramps-web-docs',
   description: {
-    short: 'Bare bones example of a StartOS service',
-    long: 'Hello World is a template service that provides examples of basic StartOS features.',
+    short: 'Gramps Web is a genealogical database editor.',
+    long: 'Gramps Web is a modern, feature-packed, free & open source web app for browsing and collaboratively editing genealogical databases.',
   },
-  volumes: ['main'],
+  volumes: ['main',
+    'gramps_users',
+    'gramps_index',
+    'gramps_thumb_cache',
+    'gramps_cache',
+    'gramps_secret',
+    'gramps_db',
+    'gramps_media',
+    'gramps_tmp'
+  ],
   images: {
-    'hello-world': {
-      source: { dockerTag: 'start9/hello-world' },
+    'grampsweb': {
+      source: { dockerTag: grampsDockerTag },
+      arch: architectures,
+    } as SDKImageInputSpec,
+    'grampsweb_celery': {
+      source: { dockerTag: grampsDockerTag },
+      arch: architectures,
+    } as SDKImageInputSpec,
+    'grampsweb_redis': {
+      source: { dockerTag: 'docker.io/library/redis:7.2.4-alpine' },
       arch: architectures,
     } as SDKImageInputSpec,
   },
