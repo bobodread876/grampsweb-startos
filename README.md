@@ -2,21 +2,45 @@
   <img src="icon.png" alt="Project Logo" width="21%">
 </p>
 
-## Hello World for StartOS
+## Gramps Web for StartOS
 
-A bare bones template for bootstrapping packages for StartOS:
+A Gramps Web implementation for StartOS:
 
-1. Access [hello-world-startos](https://github.com/Start9Labs/hello-world-startos).
+# Gramps Web &ndash; Frontend
 
-1. Click "Use this template", then "Create new repository". You must be signed into Github to see this button.
+Welcome to **Gramps Web**, a modern, feature-packed, free & open source web app for browsing and collaboratively editing genealogical databases. Fully interoperable with the [Gramps](https://gramps-project.org) desktop application, Gramps Web brings your family history to the web, making it accessible from anywhere and easy to share.
 
-1. Name your repository. The name should be `[service-name]-startos`. For example, `NextCloud` is `nextcloud-startos` and `Lightning Terminal` is `lightning-terminal-startos`.
 
-1. For the repository description, enter "StartOS package for [Service Name]".
+## What is Gramps Web?
 
-1. Make sure the repository is Public.
+**Gramps Web** is a web based application, ideally suited for collaborating with others to build your family tree together. It can be accessed from any mobile or portable web-enabled device. Gramps Web is free & open source software, with the privacy and control of your data a top priority.
 
-1. Click "Create Repository".
+Gramps Web is designed to be a companion to [Gramps Desktop](https://gramps-project.org), the leading open source genealogy desktop application.
+
+Key highlights of Gramps Web include:
+
+- 🌐 **Access Anywhere:** Browse and edit your family tree on any web-enabled device.
+- 🤝 **Collaborative Features:** Share and collaborate with family members in real-time.
+- 🔒 **Privacy First:** Advanced privacy controls ensure your data stays secure.
+- 🗺️ **Interactive Visualizations:** Family tree charts, dynamic maps, and more.
+- 🧩 **Bi-Directional Sync:** Seamlessly sync data between Gramps Web and Gramps Desktop.
+
+[Learn More at grampsweb.org ➡️](https://www.grampsweb.org/)
+
+
+## Features at a Glance
+
+- **Interactive Family Tree Charts:** Explore ancestor, descendant, fan, and hourglass charts with ease.
+- **Powerful Mapping Tools:** Visualize places on interactive maps, including custom overlays for historical maps.
+- **Integrated Blog:** Document your research in story format with images, all stored in the Gramps database.
+- **Advanced Search:** Search all record types with support for wildcards and logical operators.
+- **DNA & Chromosome Tools:** View DNA matches and analyze chromosome data.
+- **AI Chat Assistant:** Chat with your family tree, in your native language, powered by AI.
+- **Full Customization & Internationalization:** Switch between 40+ languages and export your data any time.
+
+## StartOS Specifics
+
+This implimentation uses the built in sqlite database for handling data, it may not work well with very large family trees.
 
 ## Building from source
 
