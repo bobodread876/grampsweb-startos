@@ -19,7 +19,7 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
   return sdk.Daemons.of(effects, started).addDaemon('primary', {
     subcontainer: await sdk.SubContainer.of(
       effects,
-      { imageId: 'hello-world' },
+      { imageId: 'grampsweb' },
       sdk.Mounts.of().mountVolume({
         volumeId: 'main',
         subpath: null,
