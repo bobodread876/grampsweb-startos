@@ -109,7 +109,7 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
       ready: {
         display: 'Gramps Web',
         fn: () =>
-          sdk.healthCheck.checkPortListening(effects, uiPort, {
+          sdk.healthCheck.checkPortListening(effects, uiPort, { // change to 'runHealthScript' and run the checkWorkerStatus script
             successMessage: 'Gramps Web is ready',
             errorMessage: 'Gramps Web is not ready',
           }),
