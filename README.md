@@ -51,3 +51,15 @@ This implimentation uses the built in sqlite database for handling data, it may 
 1. run `make`.
 
 1. The resulting `.s9pk` can be side loaded into StartOS.
+
+@TODO
+
+add action with input to change env variables
+
+add a store.json for env variables
+
+celery workers liveliness check script
+
+case where user uploads TREE not named 'Gramps Web'
+
+Option allowing fulebrowser location for media?

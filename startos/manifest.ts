@@ -23,26 +23,26 @@ export const manifest = setupManifest({
     short: 'Gramps Web is a genealogical database editor.',
     long: 'Gramps Web is a modern, feature-packed, free & open source web app for browsing and collaboratively editing genealogical databases.',
   },
-  volumes: ['main',
-    'gramps_users',
-    'gramps_index',
-    'gramps_thumb_cache',
-    'gramps_cache',
-    'gramps_secret',
-    'gramps_db',
-    'gramps_media',
-    'gramps_tmp'
+  volumes: [
+    'gramps-users',
+    'gramps-index',
+    'gramps-thumb-cache',
+    'gramps-cache',
+    'gramps-secret',
+    'gramps-db',
+    'gramps-media',
+    'gramps-tmp'
   ],
   images: {
     'grampsweb': {
       source: { dockerTag: grampsDockerTag },
       arch: architectures,
     } as SDKImageInputSpec,
-    'grampsweb_celery': {
+    'grampsweb-celery': {
       source: { dockerTag: grampsDockerTag },
       arch: architectures,
     } as SDKImageInputSpec,
-    'grampsweb_redis': {
+    'grampsweb-redis': {
       source: { dockerTag: 'docker.io/library/redis:7.2.4-alpine' },
       arch: architectures,
     } as SDKImageInputSpec,

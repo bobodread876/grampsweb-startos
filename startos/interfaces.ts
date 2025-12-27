@@ -1,5 +1,5 @@
 import { sdk } from './sdk';
-import { uiPort, redisPort } from './utils';
+import { uiPort } from './utils';
 
 export const setInterfaces = sdk.setupInterfaces(
   async ({ effects }) => {
