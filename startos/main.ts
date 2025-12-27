@@ -1,5 +1,6 @@
 import { sdk } from './sdk'
 import { redisPort, uiPort, grampsEnv } from './utils'
+import { celeryHealthCheck } from './utils/celeryLiveliness'
 
 export const main = sdk.setupMain(async ({ effects, started }) => {
   /**
@@ -126,11 +127,9 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
       },
       ready: {
         display: null,
-        fn: () =>
-          sdk.healthCheck.checkPortListening(effects, uiPort, {
-            successMessage: 'celery worker started successfully',
-            errorMessage: 'celery worker experienced an error while starting',
-          }),
+        fn: async () => {
+          return await celeryHealthCheck()
+        },
       },
       requires: ['grampsweb-redis', 'grampsweb'],
     })
