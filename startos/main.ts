@@ -58,14 +58,14 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
 
   const grampswebRedis = await sdk.SubContainer.of(
     effects,
-    { imageId: 'grampsweb-redis' },
+    { imageId: 'grampswebRedis' },
     sdk.Mounts.of(),
     'grampsweb-redis',
   )
 
   const grampswebCelery = await sdk.SubContainer.of(
     effects,
-    { imageId: 'grampsweb-celery' },
+    { imageId: 'grampswebCelery' },
     mounts,
     'grampsweb-celery',
   )
@@ -110,7 +110,7 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
       ready: {
         display: 'Gramps Web',
         fn: () =>
-          sdk.healthCheck.checkPortListening(effects, uiPort, { // change to 'runHealthScript' and run the checkWorkerStatus script
+          sdk.healthCheck.checkPortListening(effects, uiPort, {
             successMessage: 'Gramps Web is ready',
             errorMessage: 'Gramps Web is not ready',
           }),

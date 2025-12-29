@@ -38,11 +38,11 @@ export const manifest = setupManifest({
       source: { dockerTag: grampsDockerTag },
       arch: architectures,
     } as SDKImageInputSpec,
-    'grampsweb-celery': {
+    'grampswebCelery': {
       source: { dockerTag: grampsDockerTag },
       arch: architectures,
     } as SDKImageInputSpec,
-    'grampsweb-redis': {
+    'grampswebRedis': {
       source: { dockerTag: 'docker.io/library/redis:7.2.4-alpine' },
       arch: architectures,
     } as SDKImageInputSpec,
