@@ -92,11 +92,11 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
         command: 'redis-server',
       },
       ready: {
-        display: null,
+        display: 'Redis Container',
         fn: () =>
           sdk.healthCheck.checkPortListening(effects, redisPort, {
-            successMessage: 'grampsweb_redis successfully started',
-            errorMessage: 'grampsweb_redis had an error and could not start',
+            successMessage: 'grampsweb-redis successfully started',
+            errorMessage: 'grampsweb-redis had an error and could not start',
           }),
       },
       requires: [],
@@ -126,7 +126,7 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
         env: grampsEnv,
       },
       ready: {
-        display: null,
+        display: 'Celery Worker',
         fn: async () => {
           return await celeryHealthCheck()
         },

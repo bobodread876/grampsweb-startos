@@ -58,8 +58,6 @@ add action with input to change env variables
 
 add a store.json for env variables
 
-celery workers liveliness check script
-
 case where user uploads TREE not named 'Gramps Web'
 
-Option allowing fulebrowser location for media?
+Option allowing filebrowser location for media?
