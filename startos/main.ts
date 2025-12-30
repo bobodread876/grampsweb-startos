@@ -56,21 +56,21 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
 
   // Subcontainer Setup
 
-  const grampswebRedis = await sdk.SubContainer.of(
+  const grampswebRedisC = await sdk.SubContainer.of(
     effects,
-    { imageId: 'grampswebRedis' },
+    { imageId: 'grampswebredis' },
     sdk.Mounts.of(),
     'grampsweb-redis',
   )
 
-  const grampswebCelery = await sdk.SubContainer.of(
+  const grampswebCeleryC = await sdk.SubContainer.of(
     effects,
-    { imageId: 'grampswebCelery' },
+    { imageId: 'grampswebcelery' },
     mounts,
     'grampsweb-celery',
   )
 
-  const grampsweb = await sdk.SubContainer.of(
+  const grampswebC = await sdk.SubContainer.of(
     effects,
     { imageId: 'grampsweb' },
     mounts,
@@ -87,7 +87,7 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
    */
   const daemons = sdk.Daemons.of(effects, started)
     .addDaemon('grampsweb-redis', {
-      subcontainer: grampswebRedis,
+      subcontainer: grampswebRedisC,
       exec: {
         command: 'redis-server',
       },
@@ -102,7 +102,7 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
       requires: [],
     })
     .addDaemon('grampsweb', {
-      subcontainer: grampsweb,
+      subcontainer: grampswebC,
       exec: {
         command: ['/docker-entrypoint.sh'],
         env: grampsEnv,
@@ -118,7 +118,7 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
       requires: ['grampsweb-redis'],
     })
     .addDaemon('grampsweb-celery', {
-      subcontainer: grampswebCelery,
+      subcontainer: grampswebCeleryC,
       exec: {
         command: [
           'celery', '-A', 'gramps_webapi.celery', 'worker', '--loglevel=INFO', '--concurrency=2',
