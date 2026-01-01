@@ -14,42 +14,42 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
   const mounts = sdk.Mounts.of()
     .mountVolume({
       volumeId: 'gramps-users',
-      subpath: '',         // If I move to one volume for backup and another for persist, then make a foldername in the subpath for this volume, the volumeid would change to backup or persist and then the subpath (users, media, ...) would be where the mountpoint is.
+      subpath: null,         // If I move to one volume for backup and another for persist, then make a foldername in the subpath for this volume, the volumeid would change to backup or persist and then the subpath (users, media, ...) would be where the mountpoint is.
       mountpoint: '/app/users',
       readonly: false,
     }).mountVolume({
       volumeId: 'gramps-index',
-      subpath: '',
+      subpath: null,
       mountpoint: '/app/indexdir',
       readonly: false,
     }).mountVolume({
       volumeId: 'gramps-thumb-cache',
-      subpath: '',
+      subpath: null,
       mountpoint: '/app/thumbnail_cache',
       readonly: false,
     }).mountVolume({
       volumeId: 'gramps-cache',
-      subpath: '',
+      subpath: null,
       mountpoint: '/app/cache',
       readonly: false,
     }).mountVolume({
       volumeId: 'gramps-secret',
-      subpath: '',
+      subpath: null,
       mountpoint: '/app/secret',
       readonly: false,
     }).mountVolume({
       volumeId: 'gramps-db',
-      subpath: '',
+      subpath: null,
       mountpoint: '/root/.gramps/grampsdb',
       readonly: false,
     }).mountVolume({
       volumeId: 'gramps-media',
-      subpath: '',
+      subpath: null,
       mountpoint: '/app/media',
       readonly: false,
     }).mountVolume({
       volumeId: 'gramps-tmp',
-      subpath: '',
+      subpath: null,
       mountpoint: '/tmp',
       readonly: false,
     })
@@ -59,7 +59,7 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
   const grampswebRedisC = await sdk.SubContainer.of(
     effects,
     { imageId: 'grampswebredis' },
-    sdk.Mounts.of(),
+    null,
     'grampsweb-redis',
   )
 
