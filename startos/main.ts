@@ -2,7 +2,7 @@ import { sdk } from './sdk'
 import { redisPort, uiPort, grampsEnv } from './utils'
 import { celeryHealthCheck } from './utils/celeryLiveliness'
 
-export const main = sdk.setupMain(async ({ effects, started }) => {
+export const main = sdk.setupMain(async ({ effects }) => {
   /**
    * ======================== Setup (optional) ========================
    *
@@ -85,7 +85,7 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
    *
    * Each daemon defines its own health check, which can optionally be exposed to the user.
    */
-  const daemons = sdk.Daemons.of(effects, started)
+  const daemons = sdk.Daemons.of(effects)
     .addDaemon('grampsweb-redis', {
       subcontainer: grampswebRedisC,
       exec: {
