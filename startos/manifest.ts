@@ -3,7 +3,7 @@ import { setupManifest } from '@start9labs/start-sdk'
 const grampsDockerTag = 'ghcr.io/gramps-project/grampsweb:25.10.2'
 
 export const manifest = setupManifest({
-  id: 'gramps-web',
+  id: 'grampsweb',
   title: 'Gramps Web',
   license: 'AGPLv3',
   wrapperRepo: 'https://zlqaokaw5ctxbttex76nvq6ms36sebicucv6basmpwwhgxzjaxmsngid.onion/usr1/gramps-web-startos',
@@ -28,13 +28,10 @@ export const manifest = setupManifest({
     'gramps-tmp'
   ],
   images: {
-    'grampsweb': {
+    'main': {
       source: { dockerTag: grampsDockerTag },
     },
-    'grampswebcelery': {
-      source: { dockerTag: grampsDockerTag },
-    },
-    'grampswebredis': {
+    'redis': {
       source: { dockerTag: 'docker.io/library/redis:7.2.4-alpine' },
     },
   },
