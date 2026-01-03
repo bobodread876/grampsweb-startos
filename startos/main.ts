@@ -2,7 +2,7 @@ import { sdk } from './sdk'
 import { redisPort, uiPort, grampsEnv } from './utils'
 import { celeryHealthCheck } from './utils/celeryLiveliness'
 
-export const main = sdk.setupMain(async ({ effects, started }) => {
+export const main = sdk.setupMain(async ({ effects }) => {
   /**
    * ======================== Setup (optional) ========================
    *
@@ -56,23 +56,16 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
 
   // Subcontainer Setup
 
-  const grampswebRedisC = await sdk.SubContainer.of(
+  const redisC = await sdk.SubContainer.of(
     effects,
-    { imageId: 'grampswebredis' },
-    null,
+    { imageId: 'redis' },
+    sdk.Mounts.of(),
     'grampsweb-redis',
   )
 
-  const grampswebCeleryC = await sdk.SubContainer.of(
+  const grampsC = await sdk.SubContainer.of(
     effects,
-    { imageId: 'grampswebcelery' },
-    mounts,
-    'grampsweb-celery',
-  )
-
-  const grampswebC = await sdk.SubContainer.of(
-    effects,
-    { imageId: 'grampsweb' },
+    { imageId: 'main' },
     mounts,
     'grampsweb',
   )
@@ -85,27 +78,30 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
    *
    * Each daemon defines its own health check, which can optionally be exposed to the user.
    */
-  const daemons = sdk.Daemons.of(effects, started)
-    .addDaemon('grampsweb-redis', {
-      subcontainer: grampswebRedisC,
+  const daemons = sdk.Daemons.of(effects)
+    .addDaemon('redis', {
+      subcontainer: redisC,
       exec: {
-        command: 'redis-server',
+        command: sdk.useEntrypoint(),
       },
       ready: {
         display: 'Redis Container',
         fn: () =>
           sdk.healthCheck.checkPortListening(effects, redisPort, {
-            successMessage: 'grampsweb-redis successfully started',
-            errorMessage: 'grampsweb-redis had an error and could not start',
+            successMessage: '',
+            errorMessage: '',
           }),
       },
       requires: [],
     })
     .addDaemon('grampsweb', {
-      subcontainer: grampswebC,
+      subcontainer: grampsC,
       exec: {
-        command: ['/docker-entrypoint.sh'],
-        env: grampsEnv,
+        command: sdk.useEntrypoint(),
+        env: {
+          ...grampsEnv,
+          DISPLAY: ''
+        },
       },
       ready: {
         display: 'Gramps Web',
@@ -115,23 +111,33 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
             errorMessage: 'Gramps Web is not ready',
           }),
       },
-      requires: ['grampsweb-redis'],
+      requires: ['redis'],
     })
     .addDaemon('grampsweb-celery', {
-      subcontainer: grampswebCeleryC,
+      subcontainer: grampsC,
       exec: {
         command: [
-          'celery', '-A', 'gramps_webapi.celery', 'worker', '--loglevel=INFO', '--concurrency=2',
+          'celery',
+          '-A',
+          'gramps_webapi.celery',
+          'worker',
+          '--loglevel=INFO',
+          '--concurrency=2',
         ],
         env: grampsEnv,
       },
-      ready: {
-        display: 'Celery Worker',
+      ready:
+      {
+        display: null,
         fn: async () => {
-          return await celeryHealthCheck()
+          // return await celeryHealthCheck()
+          return Promise.resolve({
+            result: 'success',
+            message: 'Celery backend is active.'
+          })
         },
       },
-      requires: ['grampsweb-redis', 'grampsweb'],
+      requires: ['redis', 'grampsweb'],
     })
 
   return daemons

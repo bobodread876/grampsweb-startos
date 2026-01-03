@@ -1,15 +1,9 @@
 import { setupManifest } from '@start9labs/start-sdk'
-import { SDKImageInputSpec } from '@start9labs/start-sdk/base/lib/types/ManifestTypes'
-
-const BUILD = process.env.BUILD || ''
-
-const architectures =
-  BUILD === 'x86_64' || BUILD === 'aarch64' ? [BUILD] : ['x86_64', 'aarch64']
 
 const grampsDockerTag = 'ghcr.io/gramps-project/grampsweb:25.10.2'
 
 export const manifest = setupManifest({
-  id: 'gramps-web',
+  id: 'grampsweb',
   title: 'Gramps Web',
   license: 'AGPLv3',
   wrapperRepo: 'https://zlqaokaw5ctxbttex76nvq6ms36sebicucv6basmpwwhgxzjaxmsngid.onion/usr1/gramps-web-startos',
@@ -34,22 +28,14 @@ export const manifest = setupManifest({
     'gramps-tmp'
   ],
   images: {
-    'grampsweb': {
+    'main': {
       source: { dockerTag: grampsDockerTag },
-      arch: architectures,
-    } as SDKImageInputSpec,
-    'grampswebcelery': {
-      source: { dockerTag: grampsDockerTag },
-      arch: architectures,
-    } as SDKImageInputSpec,
-    'grampswebredis': {
+    },
+    'redis': {
       source: { dockerTag: 'docker.io/library/redis:7.2.4-alpine' },
-      arch: architectures,
-    } as SDKImageInputSpec,
+    },
   },
-  hardwareRequirements: {
-    arch: architectures,
-  },
+  hardwareRequirements: {},
   alerts: {
     install: null,
     update: null,
