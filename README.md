@@ -61,3 +61,5 @@ add a store.json for env variables
 case where user uploads TREE not named 'Gramps Web'
 
 Option allowing filebrowser location for media?
+
+make multitree postgres fields required only when shared postgres is selected 

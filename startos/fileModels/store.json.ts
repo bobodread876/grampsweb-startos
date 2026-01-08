@@ -2,6 +2,7 @@ import { matches, FileHelper } from '@start9labs/start-sdk'
 import { redisPort, localhost } from '../utils'
 const { object, string, boolean, number, arrayOf, literal, literals } = matches
 
+export type NewDBBackend = 'sqlite' | 'postgres' | 'sharedpostgresql'
 
 export const defaults = {
     GRAMPSWEB_TREE: 'Gramps Web',
@@ -49,7 +50,7 @@ const shape = object({
 
     // Multi-tree setup settings
     GRAMPSWEB_MEDIA_PREFIX_TREE: boolean.optional(),
-    GRAMPSWEB_NEW_DB_BACKEND: string.optional(),
+    GRAMPSWEB_NEW_DB_BACKEND: literals('sqlite', 'postgres', 'sharedpostgresql').onMismatch('sqlite'),     // string.optional() to string in main.ts, no env should be default. @TODO 
     GRAMPSWEB_POSTGRES_HOST: string.optional(),
     GRAMPSWEB_POSTGRES_PORT: number.optional(),
 
