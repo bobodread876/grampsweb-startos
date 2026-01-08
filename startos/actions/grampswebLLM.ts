@@ -4,7 +4,7 @@ import { T } from '@start9labs/start-sdk'
 
 const { InputSpec, Value, List, Variants } = sdk
 
-export const configSpec = sdk.InputSpec.of({
+const configSpec = sdk.InputSpec.of({
     llmbaseurl: Value.text({
         name: 'LLM Base URL',
         default: null,
