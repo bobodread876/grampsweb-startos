@@ -1,0 +1,111 @@
+import { sdk } from '../sdk'
+import { store, defaults, NewDBBackend } from '../fileModels/store.json'
+import { T } from '@start9labs/start-sdk'
+
+const { InputSpec, Value, List, Variants } = sdk
+
+const configSpec = sdk.InputSpec.of({
+    EMAIL_HOST: Value.text({
+        name: 'Email server Host',
+        default: null,
+        description:
+            'SMTP server host (e.g. for sending password reset e-mails)',
+        required: false,
+    }),
+    EMAIL_PORT: Value.number({
+        name: 'Email host port',
+        default: null,
+        description: 'SMTP server port. defaults to 465',
+        required: false,
+        integer: true,
+    }),
+    EMAIL_HOST_USER: Value.text({
+        name: 'Email Host user',
+        default: null,
+        description:
+            'SMTP server username',
+        required: false,
+    }),
+    EMAIL_HOST_PASSWORD: Value.text({
+        name: 'Email Host password',
+        default: null,
+        description:
+            'SMTP server password',
+        required: false,
+    }),
+    EMAIL_USE_SSL: Value.toggle({
+        name: 'Email use SSL',
+        default: false,
+        description:
+            'Boolean, whether to use implicit SSL/TLS for SMTP (v3.6.0+). Defaults to True if EMAIL_USE_TLS is not explicitly set. Typically used with port 465.',
+    }),
+    EMAIL_USE_STARTTLS: Value.toggle({
+        name: 'Email use STARTTLS',
+        default: false,
+        description:
+            'Boolean, whether to use explicit STARTTLS for SMTP (v3.6.0+). Defaults to False. Typically used with port 587 or 25.',
+    }),
+    DEFAULT_FROM_EMAIL: Value.text({
+        name: 'Default from Email',
+        default: null,
+        description:
+            '"From" address for automated e-mails',
+        required: false,
+    }),
+})
+
+export const Emailconfig = sdk.Action.withInput(
+    // id
+    'email_config',
+
+    // metadata
+    async ({ effects }) => ({
+        name: 'Customize Grampsweb Email Settings',
+        description: 'The following settings are relevant when adding an email for operations (e.g. password reset functions).',
+        warning: null,
+        allowedStatuses: 'any',
+        group: null,
+        visibility: 'enabled',
+    }),
+
+    // form input specification
+    configSpec,
+
+    // optionally pre-fill the input form
+    ({ effects }) => read(effects),
+
+    // the execution function
+    ({ effects, input }) => write(effects, input),
+)
+
+async function read(effects: any): Promise<PartialConfigSpec> {
+    const grampswebconfigs = await store.read().const(effects)
+    if (!grampswebconfigs) return {}
+
+    return {
+        EMAIL_HOST: grampswebconfigs.GRAMPSWEB_EMAIL_HOST,
+        EMAIL_PORT: grampswebconfigs.GRAMPSWEB_EMAIL_PORT,
+        EMAIL_HOST_USER: grampswebconfigs.GRAMPSWEB_EMAIL_HOST_USER,
+        EMAIL_HOST_PASSWORD: grampswebconfigs.GRAMPSWEB_EMAIL_HOST_PASSWORD,
+        EMAIL_USE_SSL: grampswebconfigs.GRAMPSWEB_EMAIL_USE_SSL,
+        EMAIL_USE_STARTTLS: grampswebconfigs.GRAMPSWEB_EMAIL_USE_STARTTLS,
+        DEFAULT_FROM_EMAIL: grampswebconfigs.GRAMPSWEB_DEFAULT_FROM_EMAIL,
+    }
+}
+
+async function write(effects: T.Effects, input: ConfigSpec) {
+    const otherConfig = {
+        GRAMPSWEB_EMAIL_HOST: input.EMAIL_HOST ?? undefined,
+        GRAMPSWEB_EMAIL_PORT: input.EMAIL_PORT ?? undefined,
+        GRAMPSWEB_EMAIL_HOST_USER: input.EMAIL_HOST_USER ?? undefined,
+        GRAMPSWEB_EMAIL_HOST_PASSWORD: input.EMAIL_HOST_PASSWORD ?? undefined,
+        GRAMPSWEB_EMAIL_USE_SSL: input.EMAIL_USE_SSL ?? undefined,
+        GRAMPSWEB_EMAIL_USE_STARTTLS: input.EMAIL_USE_STARTTLS ?? undefined,
+        GRAMPSWEB_DEFAULT_FROM_EMAIL: input.DEFAULT_FROM_EMAIL ?? undefined,
+    }
+    await store.merge(effects, otherConfig)
+}
+
+
+type ConfigSpec = typeof configSpec._TYPE
+type PartialConfigSpec = typeof configSpec._PARTIAL

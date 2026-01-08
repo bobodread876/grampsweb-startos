@@ -34,7 +34,7 @@ const shape = object({
     GRAMPSWEB_EMAIL_USE_TLS: boolean.optional(),
     GRAMPSWEB_EMAIL_USE_SSL: boolean.optional(),
     GRAMPSWEB_EMAIL_USE_STARTTLS: boolean.optional(),
-    DEFAULT_FROM_EMAIL: string.optional(),
+    GRAMPSWEB_DEFAULT_FROM_EMAIL: string.optional(),
     GRAMPSWEB_THUMBNAIL_CACHE_CONFIG: object.optional(),
     GRAMPSWEB_REQUEST_CACHE_CONFIG: object.optional(),
     GRAMPSWEB_PERSISTENT_CACHE_CONFIG: object.optional(),

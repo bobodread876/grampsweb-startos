@@ -1,9 +1,13 @@
 import { sdk } from '../sdk'
+import { Emailconfig } from './EmailSettings'
 import { LLMconfig } from './grampswebLLM'
 import { MultiTreeconfig } from './multitreeSettings'
+import { OIDCRoleconfig } from './oidcRoles'
 import { Postgresconfig } from './postgreSQLSettings'
 
 export const actions = sdk.Actions.of()
     .addAction(LLMconfig)
     .addAction(Postgresconfig)
     .addAction(MultiTreeconfig)
+    .addAction(Emailconfig)
+    .addAction(OIDCRoleconfig)
