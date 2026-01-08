@@ -1,4 +1,5 @@
 import { sdk } from '../sdk'
+import { BuiltinOIDCconfig } from './builtinOIDC'
 import { Emailconfig } from './EmailSettings'
 import { LLMconfig } from './grampswebLLM'
 import { MultiTreeconfig } from './multitreeSettings'
@@ -11,3 +12,4 @@ export const actions = sdk.Actions.of()
     .addAction(MultiTreeconfig)
     .addAction(Emailconfig)
     .addAction(OIDCRoleconfig)
+    .addAction(BuiltinOIDCconfig)
