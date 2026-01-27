@@ -9,17 +9,17 @@ export const defaults = {
     GRAMPSWEB_CELERY_CONFIG__broker_url: `redis://${localhost}:${redisPort}/0`,
     GRAMPSWEB_CELERY_CONFIG__result_backend: `redis://${localhost}:${redisPort}/0`,
     GRAMPSWEB_RATELIMIT_STORAGE_URI: `redis://${localhost}:${redisPort}/1`,
+    isSMTPEnabled: false
 }
 
 const shape = object({
 
+    // Start9 options
+    isSMTPEnabled: boolean,
+
     // Required
-    GRAMPSWEB_TREE: string,
-    GRAMPSWEB_CELERY_CONFIG__broker_url: string,
-    GRAMPSWEB_CELERY_CONFIG__result_backend: string,
-    GRAMPSWEB_RATELIMIT_STORAGE_URI: string,
-    GRAMPSWEB_SECRET_KEY: string,
-    GRAMPSWEB_USER_DB_URI: string,
+    GRAMPSWEB_TREE: string.optional(),
+    GRAMPSWEB_SECRET_KEY: string.optional(),
 
     // Optional settings
     GRAMPSWEB_MEDIA_BASE_DIR: string.optional(),

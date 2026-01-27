@@ -54,12 +54,12 @@ This implimentation uses the built in sqlite database for handling data, it may 
 
 @TODO
 
-add action with input to change env variables
+add initial start config for 3 required env vars
 
-add a store.json for env variables
+add action with input to change env variables and add unions to them
 
-case where user uploads TREE not named 'Gramps Web'
+case where user uploads TREE not named 'Gramps Web': give warning that they will need to change the GRAMPSWEB_TREE string to the name of the tree that they upload.
 
 Option allowing filebrowser location for media?
 
-make multitree postgres fields required only when shared postgres is selected 
+Pull in optional env variables in main.ts
