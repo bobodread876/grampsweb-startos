@@ -58,7 +58,7 @@ const configSpec = sdk.InputSpec.of({
 
 export const OIDCRoleconfig = sdk.Action.withInput(
     // id
-    'oidc_role_config',
+    'oidcroleconfig',
 
     // metadata
     async ({ effects }) => ({

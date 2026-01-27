@@ -51,7 +51,7 @@ const configSpec = sdk.InputSpec.of({
 
 export const BuiltinOIDCconfig = sdk.Action.withInput(
     // id
-    'builtin_oidc_config',
+    'builtinoidcconfig',
 
     // metadata
     async ({ effects }) => ({

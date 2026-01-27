@@ -77,7 +77,7 @@ const configSpec = sdk.InputSpec.of({
 
 export const OIDCSettingsconfig = sdk.Action.withInput(
     // id
-    'oidc_settings_config',
+    'oidcsettingsconfig',
 
     // metadata
     async ({ effects }) => ({

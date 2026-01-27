@@ -41,7 +41,7 @@ const configSpec = sdk.InputSpec.of({
 
 export const MultiTreeconfig = sdk.Action.withInput(
     // id
-    'multitree_config',
+    'multitreeconfig',
 
     // metadata
     async ({ effects }) => ({

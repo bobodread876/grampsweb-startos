@@ -23,7 +23,7 @@ const configSpec = sdk.InputSpec.of({
 
 export const Postgresconfig = sdk.Action.withInput(
     // id
-    'postgres_config',
+    'postgresconfig',
 
     // metadata
     async ({ effects }) => ({

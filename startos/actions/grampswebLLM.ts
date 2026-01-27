@@ -44,7 +44,7 @@ const configSpec = sdk.InputSpec.of({
 
 export const LLMconfig = sdk.Action.withInput(
     // id
-    'llm_config',
+    'llmconfig',
 
     // metadata
     async ({ effects }) => ({
