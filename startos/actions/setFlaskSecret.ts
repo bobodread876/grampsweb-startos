@@ -8,7 +8,7 @@ export const setFlaskSecret = sdk.Action.withoutInput(
 
     // metadata
     async ({ effects }) => {
-        const existing = await store.read((c) => c.GRAMPSWEB_SECRET_KEY).const(effects)
+        const existing = await store.read((c) => c.optionalEnv?.GRAMPSWEB_SECRET_KEY).const(effects)
 
         return {
             name: existing ? 'Update Flask Secret' : 'Create Flask Secret',
@@ -28,7 +28,7 @@ export const setFlaskSecret = sdk.Action.withoutInput(
         const token = generateUrlSafeToken()
 
         // Persist it in the store
-        await store.merge(effects, { GRAMPSWEB_SECRET_KEY: token })
+        await store.merge(effects, { optionalEnv: { GRAMPSWEB_SECRET_KEY: token } })
 
         // Return the result shown to the user
         return {

@@ -74,7 +74,8 @@ export const BuiltinOIDCconfig = sdk.Action.withInput(
 )
 
 async function read(effects: any): Promise<PartialConfigSpec> {
-    const grampswebconfigs = await store.read().const(effects)
+    const configs = await store.read().const(effects)
+    const grampswebconfigs = configs?.optionalEnv
     if (!grampswebconfigs) return {}
 
     return {
@@ -89,12 +90,14 @@ async function read(effects: any): Promise<PartialConfigSpec> {
 
 async function write(effects: T.Effects, input: ConfigSpec) {
     const otherConfig = {
-        GRAMPSWEB_OIDC_GOOGLE_CLIENT_ID: input.googleid ?? undefined,
-        GRAMPSWEB_OIDC_GOOGLE_CLIENT_SECRET: input.googlesecret ?? undefined,
-        GRAMPSWEB_OIDC_MICROSOFT_CLIENT_ID: input.microsoftid ?? undefined,
-        GRAMPSWEB_OIDC_MICROSOFT_CLIENT_SECRET: input.microsoftsecret ?? undefined,
-        GRAMPSWEB_OIDC_GITHUB_CLIENT_ID: input.githubid ?? undefined,
-        GRAMPSWEB_OIDC_GITHUB_CLIENT_SECRET: input.githubsecret ?? undefined,
+        optionalEnv: {
+            GRAMPSWEB_OIDC_GOOGLE_CLIENT_ID: input.googleid ?? undefined,
+            GRAMPSWEB_OIDC_GOOGLE_CLIENT_SECRET: input.googlesecret ?? undefined,
+            GRAMPSWEB_OIDC_MICROSOFT_CLIENT_ID: input.microsoftid ?? undefined,
+            GRAMPSWEB_OIDC_MICROSOFT_CLIENT_SECRET: input.microsoftsecret ?? undefined,
+            GRAMPSWEB_OIDC_GITHUB_CLIENT_ID: input.githubid ?? undefined,
+            GRAMPSWEB_OIDC_GITHUB_CLIENT_SECRET: input.githubsecret ?? undefined,
+        }
     }
     await store.merge(effects, otherConfig)
 }

@@ -67,7 +67,8 @@ export const LLMconfig = sdk.Action.withInput(
 )
 
 async function read(effects: any): Promise<PartialConfigSpec> {
-    const grampswebconfigs = await store.read().const(effects)
+    const configs = await store.read().const(effects)
+    const grampswebconfigs = configs?.optionalEnv
     if (!grampswebconfigs) return {}
 
     return {
@@ -81,11 +82,13 @@ async function read(effects: any): Promise<PartialConfigSpec> {
 
 async function write(effects: T.Effects, input: ConfigSpec) {
     const otherConfig = {
-        GRAMPSWEB_LLM_BASE_URL: input.llmbaseurl ?? undefined,
-        GRAMPSWEB_LLM_MODEL: input.llmmodel ?? undefined,
-        GRAMPSWEB_VECTOR_EMBEDDING_MODEL: input.llmvectorembeddingmodel ?? undefined,
-        GRAMPSWEB_LLM_MAX_CONTEXT_LENGTH: input.llmmaxcontextlength ?? undefined,
-        GRAMPSWEB_LLM_SYSTEM_PROMPT: input.llmsystemprompt ?? undefined,
+        optionalEnv: {
+            GRAMPSWEB_LLM_BASE_URL: input.llmbaseurl ?? undefined,
+            GRAMPSWEB_LLM_MODEL: input.llmmodel ?? undefined,
+            GRAMPSWEB_VECTOR_EMBEDDING_MODEL: input.llmvectorembeddingmodel ?? undefined,
+            GRAMPSWEB_LLM_MAX_CONTEXT_LENGTH: input.llmmaxcontextlength ?? undefined,
+            GRAMPSWEB_LLM_SYSTEM_PROMPT: input.llmsystemprompt ?? undefined,
+        }
     }
     await store.merge(effects, otherConfig)
 }

@@ -46,7 +46,8 @@ export const Postgresconfig = sdk.Action.withInput(
 )
 
 async function read(effects: any): Promise<PartialConfigSpec> {
-    const grampswebconfigs = await store.read().const(effects)
+    const configs = await store.read().const(effects)
+    const grampswebconfigs = configs?.optionalEnv
     if (!grampswebconfigs) return {}
 
     return {
@@ -57,9 +58,12 @@ async function read(effects: any): Promise<PartialConfigSpec> {
 
 async function write(effects: T.Effects, input: ConfigSpec) {
     const otherConfig = {
-        GRAMPSWEB_POSTGRES_USER: input.POSTGRES_USER ?? undefined,
-        GRAMPSWEB_POSTGRES_PASSWORD: input.POSTGRES_PASSWORD ?? undefined,
+        optionalEnv: {
+            GRAMPSWEB_POSTGRES_USER: input.POSTGRES_USER ?? undefined,
+            GRAMPSWEB_POSTGRES_PASSWORD: input.POSTGRES_PASSWORD ?? undefined,
+        }
     }
+
     await store.merge(effects, otherConfig)
 }
 

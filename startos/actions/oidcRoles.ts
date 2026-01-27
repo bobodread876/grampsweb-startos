@@ -81,7 +81,8 @@ export const OIDCRoleconfig = sdk.Action.withInput(
 )
 
 async function read(effects: any): Promise<PartialConfigSpec> {
-    const grampswebconfigs = await store.read().const(effects)
+    const configs = await store.read().const(effects)
+    const grampswebconfigs = configs?.optionalEnv
     if (!grampswebconfigs) return {}
 
     return {
@@ -97,13 +98,15 @@ async function read(effects: any): Promise<PartialConfigSpec> {
 
 async function write(effects: T.Effects, input: ConfigSpec) {
     const otherConfig = {
-        GRAMPSWEB_OIDC_ROLE_CLAIM: input.ROLE_CLAIM ?? undefined,
-        GRAMPSWEB_OIDC_GROUP_ADMIN: input.ADMIN ?? undefined,
-        GRAMPSWEB_OIDC_GROUP_OWNER: input.OWNER ?? undefined,
-        GRAMPSWEB_OIDC_GROUP_EDITOR: input.EDITOR ?? undefined,
-        GRAMPSWEB_OIDC_GROUP_CONTRIBUTOR: input.CONTRIBUTOR ?? undefined,
-        GRAMPSWEB_OIDC_GROUP_MEMBER: input.MEMBER ?? undefined,
-        GRAMPSWEB_OIDC_GROUP_GUEST: input.GUEST ?? undefined,
+        optionalEnv: {
+            GRAMPSWEB_OIDC_ROLE_CLAIM: input.ROLE_CLAIM ?? undefined,
+            GRAMPSWEB_OIDC_GROUP_ADMIN: input.ADMIN ?? undefined,
+            GRAMPSWEB_OIDC_GROUP_OWNER: input.OWNER ?? undefined,
+            GRAMPSWEB_OIDC_GROUP_EDITOR: input.EDITOR ?? undefined,
+            GRAMPSWEB_OIDC_GROUP_CONTRIBUTOR: input.CONTRIBUTOR ?? undefined,
+            GRAMPSWEB_OIDC_GROUP_MEMBER: input.MEMBER ?? undefined,
+            GRAMPSWEB_OIDC_GROUP_GUEST: input.GUEST ?? undefined,
+        }
     }
     await store.merge(effects, otherConfig)
 }

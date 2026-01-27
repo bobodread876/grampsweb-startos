@@ -64,7 +64,8 @@ export const MultiTreeconfig = sdk.Action.withInput(
 )
 
 async function read(effects: any): Promise<PartialConfigSpec> {
-    const grampswebconfigs = await store.read().const(effects)
+    const configs = await store.read().const(effects)
+    const grampswebconfigs = configs?.optionalEnv
     if (!grampswebconfigs) return {}
 
     return {
@@ -77,10 +78,12 @@ async function read(effects: any): Promise<PartialConfigSpec> {
 
 async function write(effects: T.Effects, input: ConfigSpec) {
     const otherConfig = {
-        GRAMPSWEB_MEDIA_PREFIX_TREE: input.MEDIA_PREFIX_TREE ?? undefined,
-        GRAMPSWEB_NEW_DB_BACKEND: input.NEW_DB_BACKEND ?? undefined,
-        GRAMPSWEB_POSTGRES_HOST: input.POSTGRES_HOST ?? undefined,
-        GRAMPSWEB_POSTGRES_PORT: input.POSTGRES_PORT ?? undefined,
+        optionalEnv: {
+            GRAMPSWEB_MEDIA_PREFIX_TREE: input.MEDIA_PREFIX_TREE ?? undefined,
+            GRAMPSWEB_NEW_DB_BACKEND: input.NEW_DB_BACKEND ?? undefined,
+            GRAMPSWEB_POSTGRES_HOST: input.POSTGRES_HOST ?? undefined,
+            GRAMPSWEB_POSTGRES_PORT: input.POSTGRES_PORT ?? undefined,
+        }
     }
     await store.merge(effects, otherConfig)
 }

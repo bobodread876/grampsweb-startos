@@ -100,7 +100,8 @@ export const OIDCSettingsconfig = sdk.Action.withInput(
 )
 
 async function read(effects: any): Promise<PartialConfigSpec> {
-    const grampswebconfigs = await store.read().const(effects)
+    const configs = await store.read().const(effects)
+    const grampswebconfigs = configs?.optionalEnv
     if (!grampswebconfigs) return {}
 
     return {
@@ -119,15 +120,17 @@ async function read(effects: any): Promise<PartialConfigSpec> {
 
 async function write(effects: T.Effects, input: ConfigSpec) {
     const otherConfig = {
-        GRAMPSWEB_OIDC_ENABLED: input.enabled ?? undefined,
-        GRAMPSWEB_OIDC_ISSUER: input.issuer ?? undefined,
-        GRAMPSWEB_OIDC_CLIENT_ID: input.clientid ?? undefined,
-        GRAMPSWEB_OIDC_CLIENT_SECRET: input.clientsecret ?? undefined,
-        GRAMPSWEB_OIDC_NAME: input.name ?? undefined,
-        GRAMPSWEB_OIDC_SCOPES: input.scopes ?? undefined,
-        GRAMPSWEB_OIDC_USERNAME_CLAIM: input.usrclaim ?? undefined,
-        GRAMPSWEB_OIDC_DISABLE_LOCAL_AUTH: input.disablelocalauth ?? undefined,
-        GRAMPSWEB_OIDC_AUTO_REDIRECT: input.autoredirect ?? undefined,
+        optionalEnv: {
+            GRAMPSWEB_OIDC_ENABLED: input.enabled ?? undefined,
+            GRAMPSWEB_OIDC_ISSUER: input.issuer ?? undefined,
+            GRAMPSWEB_OIDC_CLIENT_ID: input.clientid ?? undefined,
+            GRAMPSWEB_OIDC_CLIENT_SECRET: input.clientsecret ?? undefined,
+            GRAMPSWEB_OIDC_NAME: input.name ?? undefined,
+            GRAMPSWEB_OIDC_SCOPES: input.scopes ?? undefined,
+            GRAMPSWEB_OIDC_USERNAME_CLAIM: input.usrclaim ?? undefined,
+            GRAMPSWEB_OIDC_DISABLE_LOCAL_AUTH: input.disablelocalauth ?? undefined,
+            GRAMPSWEB_OIDC_AUTO_REDIRECT: input.autoredirect ?? undefined,
+        }
     }
     await store.merge(effects, otherConfig)
 }

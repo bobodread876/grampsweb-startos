@@ -96,10 +96,12 @@ export const Emailconfig = sdk.Action.withInput(
 )
 
 async function read(effects: any): Promise<PartialConfigSpec> {
-    const grampswebconfigs = await store.read().const(effects)
+    const configs = await store.read().const(effects)
+    const startosconfigs = configs?.serviceOptions
+    const grampswebconfigs = configs?.optionalEnv
     if (!grampswebconfigs) return {}
 
-    const smtp = grampswebconfigs.isSMTPEnabled ? {
+    const smtp = startosconfigs?.isSMTPEnabled ? {
         selection: 'nosmtp' as const
     } : {
         selection: 'smtp' as const,
@@ -121,38 +123,50 @@ async function read(effects: any): Promise<PartialConfigSpec> {
 
 async function write(effects: T.Effects, input: ConfigSpec) {
     let otherConfig: {
-        isSMTPEnabled: boolean;
-        GRAMPSWEB_EMAIL_HOST?: string;
-        GRAMPSWEB_EMAIL_PORT?: number;
-        GRAMPSWEB_EMAIL_HOST_USER?: string;
-        GRAMPSWEB_EMAIL_HOST_PASSWORD?: string;
-        GRAMPSWEB_EMAIL_USE_SSL?: boolean;
-        GRAMPSWEB_EMAIL_USE_STARTTLS?: boolean;
-        GRAMPSWEB_DEFAULT_FROM_EMAIL?: string;
-    };
+        serviceOptions: {
+            isSMTPEnabled: boolean,
+        },
+        optionalEnv: {
+            GRAMPSWEB_EMAIL_HOST?: string;
+            GRAMPSWEB_EMAIL_PORT?: number;
+            GRAMPSWEB_EMAIL_HOST_USER?: string;
+            GRAMPSWEB_EMAIL_HOST_PASSWORD?: string;
+            GRAMPSWEB_EMAIL_USE_SSL?: boolean;
+            GRAMPSWEB_EMAIL_USE_STARTTLS?: boolean;
+            GRAMPSWEB_DEFAULT_FROM_EMAIL?: string;
+        }
+    }
 
     if (input.SMTPEnabled.selection === 'nosmtp') {
         otherConfig = {
-            isSMTPEnabled: false,
-            GRAMPSWEB_EMAIL_HOST: undefined,
-            GRAMPSWEB_EMAIL_PORT: undefined,
-            GRAMPSWEB_EMAIL_HOST_USER: undefined,
-            GRAMPSWEB_EMAIL_HOST_PASSWORD: undefined,
-            GRAMPSWEB_EMAIL_USE_SSL: undefined,
-            GRAMPSWEB_EMAIL_USE_STARTTLS: undefined,
-            GRAMPSWEB_DEFAULT_FROM_EMAIL: undefined,
-        };
+            serviceOptions: {
+                isSMTPEnabled: false,
+            },
+            optionalEnv: {
+                GRAMPSWEB_EMAIL_HOST: undefined,
+                GRAMPSWEB_EMAIL_PORT: undefined,
+                GRAMPSWEB_EMAIL_HOST_USER: undefined,
+                GRAMPSWEB_EMAIL_HOST_PASSWORD: undefined,
+                GRAMPSWEB_EMAIL_USE_SSL: undefined,
+                GRAMPSWEB_EMAIL_USE_STARTTLS: undefined,
+                GRAMPSWEB_DEFAULT_FROM_EMAIL: undefined,
+            },
+        }
     } else {
         otherConfig = {
-            isSMTPEnabled: true,
-            GRAMPSWEB_EMAIL_HOST: input.SMTPEnabled.value.EMAIL_HOST ?? undefined,
-            GRAMPSWEB_EMAIL_PORT: input.SMTPEnabled.value.EMAIL_PORT ?? undefined,
-            GRAMPSWEB_EMAIL_HOST_USER: input.SMTPEnabled.value.EMAIL_HOST_USER ?? undefined,
-            GRAMPSWEB_EMAIL_HOST_PASSWORD: input.SMTPEnabled.value.EMAIL_HOST_PASSWORD ?? undefined,
-            GRAMPSWEB_EMAIL_USE_SSL: input.SMTPEnabled.value.EMAIL_USE_SSL ?? undefined,
-            GRAMPSWEB_EMAIL_USE_STARTTLS: input.SMTPEnabled.value.EMAIL_USE_STARTTLS ?? undefined,
-            GRAMPSWEB_DEFAULT_FROM_EMAIL: input.SMTPEnabled.value.DEFAULT_FROM_EMAIL ?? undefined,
-        };
+            serviceOptions: {
+                isSMTPEnabled: true,
+            },
+            optionalEnv: {
+                GRAMPSWEB_EMAIL_HOST: input.SMTPEnabled.value.EMAIL_HOST ?? undefined,
+                GRAMPSWEB_EMAIL_PORT: input.SMTPEnabled.value.EMAIL_PORT ?? undefined,
+                GRAMPSWEB_EMAIL_HOST_USER: input.SMTPEnabled.value.EMAIL_HOST_USER ?? undefined,
+                GRAMPSWEB_EMAIL_HOST_PASSWORD: input.SMTPEnabled.value.EMAIL_HOST_PASSWORD ?? undefined,
+                GRAMPSWEB_EMAIL_USE_SSL: input.SMTPEnabled.value.EMAIL_USE_SSL ?? undefined,
+                GRAMPSWEB_EMAIL_USE_STARTTLS: input.SMTPEnabled.value.EMAIL_USE_STARTTLS ?? undefined,
+                GRAMPSWEB_DEFAULT_FROM_EMAIL: input.SMTPEnabled.value.DEFAULT_FROM_EMAIL ?? undefined,
+            }
+        }
     }
 
     await store.merge(effects, otherConfig);
