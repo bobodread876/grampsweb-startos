@@ -15,6 +15,7 @@ export const grampsEnv = {
     GRAMPSWEB_CELERY_CONFIG__broker_url: `redis://${localhost}:${redisPort}/0`,
     GRAMPSWEB_CELERY_CONFIG__result_backend: `redis://${localhost}:${redisPort}/0`,
     GRAMPSWEB_RATELIMIT_STORAGE_URI: `redis://${localhost}:${redisPort}/1`,
+    GRAMPSWEB_CORS_ORIGINS: "*",
 }
 
 export function generateUrlSafeToken(length: number = 32): string {

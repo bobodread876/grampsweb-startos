@@ -30,7 +30,7 @@ const shape = object({
         GRAMPSWEB_SEARCH_INDEX_DB_URI: string.optional(),
         GRAMPSWEB_STATIC_PATH: string.optional(),
         GRAMPSWEB_BASE_URL: string.optional(),
-        GRAMPSWEB_CORS_ORIGINS: arrayOf(string).optional(),
+        //GRAMPSWEB_CORS_ORIGINS: arrayOf(string).optional(), // let StartOS handle this, will be "*" on startup
         GRAMPSWEB_EMAIL_HOST: string.optional(),
         GRAMPSWEB_EMAIL_PORT: number.optional(),
         GRAMPSWEB_EMAIL_HOST_USER: string.optional(),
