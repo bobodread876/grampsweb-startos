@@ -2,6 +2,7 @@ import { sdk } from './sdk'
 import { redisPort, uiPort, grampsEnv } from './utils'
 import { celeryHealthCheck } from './utils/celeryLiveliness'
 import { store } from './fileModels/store.json'
+import { toStinglyTyped } from './utils'
 
 export const main = sdk.setupMain(async ({ effects }) => {
   /**
@@ -18,7 +19,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
   if (!config?.optionalEnv?.GRAMPSWEB_TREE) { throw new Error('Gramps Web Tree is not set. Set it under Required actions-> set Grampsweb Tree Name.') }
   if (!config?.optionalEnv?.GRAMPSWEB_SECRET_KEY) { throw new Error('Flask Secret is not set. Set it under the required actions-> Create Flask Secret.') }
 
-  const optionalEnv = config.optionalEnv
+  const optionalEnv = toStinglyTyped(config.optionalEnv)
 
   console.info('Starting Gramps Web!')
   console.info('Print out of Gramps Web Preset Environment Variables')

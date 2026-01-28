@@ -21,3 +21,9 @@ export function generateUrlSafeToken(length: number = 32): string {
     const randomBuffer = randomBytes(length);
     return randomBuffer.toString('base64url');
 }
+
+type Stringified<T> = { [K in keyof T]: string }
+
+export function toStinglyTyped<T extends Record<string, any>>(obj: T): Stringified<T> {
+    return Object.fromEntries(Object.entries(obj).map(([key, value]) => [key, String(value)])) as Stringified<T>
+}
