@@ -33,6 +33,11 @@ export const main = sdk.setupMain(async ({ effects }) => {
   // Mounts Setup
   const mounts = sdk.Mounts.of()
     .mountVolume({
+      volumeId: 'main',
+      subpath: null,
+      mountpoint: '/',
+      readonly: false,
+    }).mountVolume({
       volumeId: 'gramps-users',
       subpath: null,         // If I move to one volume for backup and another for persist, then make a foldername in the subpath for this volume, the volumeid would change to backup or persist and then the subpath (users, media, ...) would be where the mountpoint is.
       mountpoint: '/app/users',
