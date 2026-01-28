@@ -102,8 +102,6 @@ async function read(effects: any): Promise<PartialConfigSpec> {
     if (!grampswebconfigs) return {}
 
     const smtp = startosconfigs?.isSMTPEnabled ? {
-        selection: 'nosmtp' as const
-    } : {
         selection: 'smtp' as const,
         value: {
             EMAIL_HOST: grampswebconfigs.GRAMPSWEB_EMAIL_HOST,
@@ -114,6 +112,8 @@ async function read(effects: any): Promise<PartialConfigSpec> {
             EMAIL_USE_STARTTLS: grampswebconfigs.GRAMPSWEB_EMAIL_USE_STARTTLS,
             DEFAULT_FROM_EMAIL: grampswebconfigs.GRAMPSWEB_DEFAULT_FROM_EMAIL,
         }
+    } : {
+        selection: 'nosmtp' as const
     }
 
     return { SMTPEnabled: smtp }
