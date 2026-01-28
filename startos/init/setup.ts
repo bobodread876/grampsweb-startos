@@ -8,7 +8,7 @@ export const setup = sdk.setupOnInit(async (effects) => {
 
     if (!config?.optionalEnv?.GRAMPSWEB_TREE) {
         await sdk.action.createOwnTask(effects, setGrampsTree, 'critical', {
-            reason: 'Set your Gramps ',
+            reason: 'Set your Gramps Tree Name',
         })
     }
 
