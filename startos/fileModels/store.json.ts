@@ -16,9 +16,8 @@ const shape = object({
 
     serviceOptions: object({
         // Start9 options
-        isSMTPEnabled: boolean,
-    }),
-
+        isSMTPEnabled: boolean.optional(),
+    }).optional(),
 
     optionalEnv: object({
         // Required
@@ -93,9 +92,7 @@ const shape = object({
         GRAMPSWEB_VECTOR_EMBEDDING_MODEL: string.optional(),
         GRAMPSWEB_LLM_MAX_CONTEXT_LENGTH: number.optional(),
         GRAMPSWEB_LLM_SYSTEM_PROMPT: string.optional(),
-    })
-
-
+    }).optional()
 })
 
 
