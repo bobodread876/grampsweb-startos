@@ -13,7 +13,7 @@ const configSpec = sdk.InputSpec.of({
         required: false,
     }),
     llmmodel: Value.text({
-        name: 'LLM Base URL',
+        name: 'LLM Model',
         default: null,
         description:
             'The model to use for the OpenAI-compatible chat API. If unset (the default), chat is disabled. As of v3.6.0, the AI assistant uses Pydantic AI with tool calling capabilities.',
