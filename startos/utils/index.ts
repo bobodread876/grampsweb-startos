@@ -11,6 +11,8 @@ export const localhost = 'localhost'
 
 
 export const grampsEnv = {
+    GRAMPSWEB_TREE: 'Gramps Web',
+    GRAMPSWEB_SECRET_KEY: 'lskjdfwelrkjwlerkj',
     GRAMPSWEB_USER_DB_URI: "sqlite:////app/users/users.sqlite",
     GRAMPSWEB_CELERY_CONFIG__broker_url: `redis://${localhost}:${redisPort}/0`,
     GRAMPSWEB_CELERY_CONFIG__result_backend: `redis://${localhost}:${redisPort}/0`,
