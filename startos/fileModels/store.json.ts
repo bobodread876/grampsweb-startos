@@ -53,7 +53,7 @@ const shape = object({
 
         // Multi-tree setup settings
         GRAMPSWEB_MEDIA_PREFIX_TREE: boolean.optional(),
-        GRAMPSWEB_NEW_DB_BACKEND: literals('sqlite', 'postgres', 'sharedpostgresql').onMismatch('sqlite'),     // string.optional() to string in main.ts, no env should be default. @TODO 
+        GRAMPSWEB_NEW_DB_BACKEND: literals('sqlite', 'postgres', 'sharedpostgresql').optional().onMismatch(undefined),     // string.optional() to string in main.ts, no env should be default. @TODO 
         GRAMPSWEB_POSTGRES_HOST: string.optional(),
         GRAMPSWEB_POSTGRES_PORT: number.optional(),
 

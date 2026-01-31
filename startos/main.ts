@@ -150,7 +150,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
           '--loglevel=INFO',
           '--concurrency=2',
         ],
-        env: grampsEnv,
+        env: grampsEnv, // need to spread the optional envs to this too`
       },
       ready:
       {
