@@ -18,7 +18,7 @@ export const manifest = setupManifest({
     long: 'Gramps Web is a modern, feature-packed, free & open source web app for browsing and collaboratively editing genealogical databases.',
   },
   volumes: [
-    'main',
+    'store',
     'gramps-users',
     'gramps-index',
     'gramps-thumb-cache',

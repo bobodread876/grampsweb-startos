@@ -99,7 +99,7 @@ const shape = object({
 
 export const store = FileHelper.json(
     {
-        volumeId: 'main',
+        volumeId: 'store',
         subpath: '/store.json'
     },
     shape,

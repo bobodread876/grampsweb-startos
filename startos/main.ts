@@ -33,7 +33,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
   // Mounts Setup
   const mounts = sdk.Mounts.of()
     .mountVolume({
-      volumeId: 'main',
+      volumeId: 'store',
       subpath: null,
       mountpoint: '/',
       readonly: false,
@@ -125,7 +125,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         command: sdk.useEntrypoint(),
         env: {
           ...grampsEnv,
-          ...optionalEnv,
+          //...optionalEnv,
           DISPLAY: ''
         },
       },
