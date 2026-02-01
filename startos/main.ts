@@ -119,8 +119,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
       exec: {
         command: sdk.useEntrypoint(),
         env: {
-          ...grampsEnv,
-          //...optionalEnv,
+          ...grampswebEnv,
           DISPLAY: ''
         },
       },
@@ -145,7 +144,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
           '--loglevel=INFO',
           '--concurrency=2',
         ],
-        env: grampsEnv, // need to spread the optional envs to this too`
+        env: {
+          ...grampswebEnv
+        },
       },
       ready:
       {
