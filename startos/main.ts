@@ -17,18 +17,14 @@ export const main = sdk.setupMain(async ({ effects }) => {
   }
 
   if (!config?.optionalEnv?.GRAMPSWEB_TREE) { throw new Error('Gramps Web Tree is not set. Set it under Required actions-> set Grampsweb Tree Name.') }
-  if (!config?.optionalEnv?.GRAMPSWEB_SECRET_KEY) { throw new Error('Flask Secret is not set. Set it under the required actions-> Create Flask Secret.') }
+  if (!config?.optionalEnv?.GRAMPSWEB_SECRET_KEY) { throw new Error('Flask Secret is not set. Set it under Required actions-> Create Flask Secret.') }
 
-  const optionalEnv = toStinglyTyped(config.optionalEnv)
+  //const optionalEnv = toStinglyTyped(config.optionalEnv)
+  const grampswebEnv = { ...grampsEnv, ...toStinglyTyped(config.optionalEnv) }
 
   console.info('Starting Gramps Web!')
-  console.info('Print out of Gramps Web Preset Environment Variables')
-  console.info(JSON.stringify(grampsEnv))
-  console.info('Print out of Gramps Web Config')
-  console.info(JSON.stringify(config))
-  console.info('Print out of Gramps Web Optional Environment Variables')
-  console.info(JSON.stringify(optionalEnv))
-
+  console.info('Print out of Gramps Web Environment Variables')
+  console.info(JSON.stringify(grampswebEnv))
 
   // Mounts Setup
   const mounts = sdk.Mounts.of()
