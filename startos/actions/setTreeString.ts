@@ -22,7 +22,7 @@ export const setGrampsTree = sdk.Action.withInput(
     async ({ effects }) => ({
         name: 'Grampsweb Tree Name',
         description: 'The family tree Gramps Web will load on startup',
-        warning: 'Changing the Gramps Web Tree Name will either create a new tree with that name if one does not exist, or it will switch the tree to the tree with that name.  Changing the Flask Secret Key will sign users out of their accounts.  Change these settings with caution.  They are required on first run.',
+        warning: 'Changing the Gramps Web Tree Name will either create a new tree with that name if one does not exist, or it will switch the tree to the tree with that name.',
         allowedStatuses: 'any',
         group: 'Required',
         visibility: 'enabled',
