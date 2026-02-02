@@ -17,6 +17,8 @@ const shape = object({
     serviceOptions: object({
         // Start9 options
         isSMTPEnabled: boolean.optional(),
+        isOIDCEnabled: boolean.optional(),
+        isLLMEnabled: boolean.optional(),
     }).optional(),
 
     optionalEnv: object({
