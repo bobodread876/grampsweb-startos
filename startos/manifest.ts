@@ -1,7 +1,5 @@
 import { setupManifest } from '@start9labs/start-sdk'
 
-const grampsDockerTag = 'ghcr.io/gramps-project/grampsweb:25.10.2'
-
 export const manifest = setupManifest({
   id: 'grampsweb',
   title: 'Gramps Web',
@@ -30,7 +28,7 @@ export const manifest = setupManifest({
   ],
   images: {
     'main': {
-      source: { dockerTag: grampsDockerTag },
+      source: { dockerTag: 'ghcr.io/gramps-project/grampsweb:26.1.1' },
     },
     'redis': {
       source: { dockerTag: 'docker.io/library/redis:7.2.4-alpine' },
