@@ -54,14 +54,18 @@ export const BuiltinOIDCconfig = sdk.Action.withInput(
     'builtinoidcconfig',
 
     // metadata
-    async ({ effects }) => ({
-        name: 'Customize Grampsweb Built-in OIDC Provider Settings',
-        description: 'For built-in providers (Google, Microsoft, GitHub), use these settings',
-        warning: null,
-        allowedStatuses: 'any',
-        group: 'OIDC',
-        visibility: 'enabled',
-    }),
+    async ({ effects }) => {
+        const enabled = await store.read((c) => c.serviceOptions?.isOIDCEnabled).const(effects)
+
+        return {
+            name: 'Customize Grampsweb Built-in OIDC Provider Settings',
+            description: 'For built-in providers (Google, Microsoft, GitHub), use these settings',
+            warning: null,
+            allowedStatuses: 'any',
+            group: 'OIDC',
+            visibility: enabled ? 'enabled' : 'hidden',
+        }
+    },
 
     // form input specification
     configSpec,
