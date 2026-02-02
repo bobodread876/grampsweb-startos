@@ -2,6 +2,7 @@ import { sdk } from '../sdk'
 import { BuiltinOIDCconfig } from './builtinOIDC'
 import { Emailconfig } from './EmailSettings'
 import { LLMconfig } from './grampswebLLM'
+import { Miscellaneousconfig } from './miscellaneous'
 import { OIDCRoleconfig } from './oidcRoles'
 import { OIDCSettingsconfig } from './oidcSettings'
 import { setFlaskSecret } from './setFlaskSecret'
@@ -20,3 +21,4 @@ export const actions = sdk.Actions.of()
     .addAction(BuiltinOIDCconfig)
     .addAction(setFlaskSecret)
     .addAction(setGrampsTree)
+    .addAction(Miscellaneousconfig)

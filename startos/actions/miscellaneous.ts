@@ -15,8 +15,7 @@ const configSpec = sdk.InputSpec.of({
         name: 'Disable Telemetry',
         default: false,
         description:
-            'If True, disable statistics telemetry (default False). See [telemetry](https://www.grampsweb.org/install_setup/telemetry/) for details.',
-        required: false,
+            `If True, disable statistics telemetry (default False). See 'https://www.grampsweb.org/install_setup/telemetry/' for details.`,
     }),
 })
 
@@ -26,11 +25,11 @@ export const Miscellaneousconfig = sdk.Action.withInput(
 
     // metadata
     async ({ effects }) => ({
-        name: 'Customize miscellaneous Grampsweb Settings',
+        name: 'Customize Miscellaneous Grampsweb Settings',
         description: 'Enable or disable optional options',
         warning: null,
         allowedStatuses: 'any',
-        group: 'Miscellaneous',
+        group: null,
         visibility: 'enabled',
     }),
 
