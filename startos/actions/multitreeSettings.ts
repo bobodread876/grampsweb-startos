@@ -1,3 +1,4 @@
+/*
 import { sdk } from '../sdk'
 import { store, defaults, NewDBBackend } from '../fileModels/store.json'
 import { T } from '@start9labs/start-sdk'
@@ -91,3 +92,4 @@ async function write(effects: T.Effects, input: ConfigSpec) {
 
 type ConfigSpec = typeof configSpec._TYPE
 type PartialConfigSpec = typeof configSpec._PARTIAL
+*/

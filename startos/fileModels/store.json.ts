@@ -47,7 +47,8 @@ const shape = object({
         GRAMPSWEB_REGISTRATION_DISABLED: boolean.optional(),
         GRAMPSWEB_DISABLE_TELEMETRY: boolean.optional(),
 
-        // PostgreSQL backend database settings
+        /*
+        // PostgreSQL backend database settings  Multitree will not be activated without a pull request, Postgres is not needed to a singletree setup.
         GRAMPSWEB_POSTGRES_USER: string.optional(),
         GRAMPSWEB_POSTGRES_PASSWORD: string.optional(),
 
@@ -56,6 +57,7 @@ const shape = object({
         GRAMPSWEB_NEW_DB_BACKEND: literals('sqlite', 'postgres', 'sharedpostgresql').optional().onMismatch(undefined),     // string.optional() to string in main.ts, no env should be default. @TODO 
         GRAMPSWEB_POSTGRES_HOST: string.optional(),
         GRAMPSWEB_POSTGRES_PORT: number.optional(),
+        */
 
         // OIDC authentication settings
         GRAMPSWEB_OIDC_ENABLED: boolean.optional(),
