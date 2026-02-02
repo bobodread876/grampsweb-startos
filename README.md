@@ -54,8 +54,4 @@ This implimentation uses the built in sqlite database for handling data, it may 
 
 @TODO
 
-add action with input to change env variables and add unions to them
-
-case where user uploads TREE not named 'Gramps Web': give warning that they will need to change the GRAMPSWEB_TREE string to the name of the tree that they upload.
-
 Option allowing filebrowser location for media?
