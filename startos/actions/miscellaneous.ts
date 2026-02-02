@@ -11,7 +11,7 @@ const configSpec = sdk.InputSpec.of({
         description:
             `If True, disallow new user registration (default False)`,
     }),
-    DISABLE_TELEMETRY: Value.boolean({
+    DISABLE_TELEMETRY: Value.toggle({
         name: 'Disable Telemetry',
         default: false,
         description:
