@@ -1,5 +1,7 @@
 import { matches, FileHelper } from '@start9labs/start-sdk'
 import { redisPort, localhost } from '../utils'
+import { sdk } from '../sdk'
+
 const { object, string, boolean, number, arrayOf, literal, literals } = matches
 
 export type NewDBBackend = 'sqlite' | 'postgres' | 'sharedpostgresql'
@@ -106,7 +108,7 @@ const shape = object({
 
 export const store = FileHelper.json(
     {
-        volumeId: 'store',
+        base: sdk.volumes.store,
         subpath: '/store.json'
     },
     shape,
