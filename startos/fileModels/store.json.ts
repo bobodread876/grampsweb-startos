@@ -1,8 +1,6 @@
-import { matches, FileHelper } from '@start9labs/start-sdk'
+import { z, FileHelper } from '@start9labs/start-sdk'
 import { redisPort, localhost } from '../utils'
 import { sdk } from '../sdk'
-
-const { object, string, boolean, number, arrayOf, literal, literals } = matches
 
 export type NewDBBackend = 'sqlite' | 'postgres' | 'sharedpostgresql'
 
@@ -14,45 +12,45 @@ export const defaults = {
     isSMTPEnabled: false
 }
 
-const shape = object({
+const shape = z.object({
 
-    serviceOptions: object({
+    serviceOptions: z.object({
         // Start9 options
-        isSMTPEnabled: boolean.optional(),
-        isOIDCEnabled: boolean.optional(),
-        isLLMEnabled: boolean.optional(),
+        isSMTPEnabled: z.boolean().optional(),
+        isOIDCEnabled: z.boolean().optional(),
+        isLLMEnabled: z.boolean().optional(),
     }).optional(),
 
-    optionalEnv: object({
+    optionalEnv: z.object({
         // Required
-        GRAMPSWEB_TREE: string.optional(),
-        GRAMPSWEB_SECRET_KEY: string.optional(),
+        GRAMPSWEB_TREE: z.string().optional(),
+        GRAMPSWEB_SECRET_KEY: z.string().optional(),
 
         // Optional settings
-        GRAMPSWEB_MEDIA_BASE_DIR: string.optional(),
-        GRAMPSWEB_SEARCH_INDEX_DB_URI: string.optional(),
-        GRAMPSWEB_STATIC_PATH: string.optional(),
-        GRAMPSWEB_BASE_URL: string.optional(),
+        GRAMPSWEB_MEDIA_BASE_DIR: z.string().optional(),
+        GRAMPSWEB_SEARCH_INDEX_DB_URI: z.string().optional(),
+        GRAMPSWEB_STATIC_PATH: z.string().optional(),
+        GRAMPSWEB_BASE_URL: z.string().optional(),
 
         // Email Settings
-        GRAMPSWEB_EMAIL_HOST: string.optional(),
-        GRAMPSWEB_EMAIL_PORT: number.optional(),
-        GRAMPSWEB_EMAIL_HOST_USER: string.optional(),
-        GRAMPSWEB_EMAIL_HOST_PASSWORD: string.optional(),
-        GRAMPSWEB_EMAIL_USE_TLS: boolean.optional(),
-        GRAMPSWEB_EMAIL_USE_SSL: boolean.optional(),
-        GRAMPSWEB_EMAIL_USE_STARTTLS: boolean.optional(),
-        GRAMPSWEB_DEFAULT_FROM_EMAIL: string.optional(),
+        GRAMPSWEB_EMAIL_HOST: z.string().optional(),
+        GRAMPSWEB_EMAIL_PORT: z.number().optional(),
+        GRAMPSWEB_EMAIL_HOST_USER: z.string().optional(),
+        GRAMPSWEB_EMAIL_HOST_PASSWORD: z.string().optional(),
+        GRAMPSWEB_EMAIL_USE_TLS: z.boolean().optional(),
+        GRAMPSWEB_EMAIL_USE_SSL: z.boolean().optional(),
+        GRAMPSWEB_EMAIL_USE_STARTTLS: z.boolean().optional(),
+        GRAMPSWEB_DEFAULT_FROM_EMAIL: z.string().optional(),
 
         // Other Settings
-        GRAMPSWEB_THUMBNAIL_CACHE_CONFIG: object.optional(),
-        GRAMPSWEB_REQUEST_CACHE_CONFIG: object.optional(),
-        GRAMPSWEB_PERSISTENT_CACHE_CONFIG: object.optional(),
-        GRAMPSWEB_CELERY_CONFIG: object.optional(),
-        GRAMPSWEB_REPORT_DIR: string.optional(),
-        GRAMPSWEB_EXPORT_DIR: string.optional(),
-        GRAMPSWEB_REGISTRATION_DISABLED: boolean.optional(),
-        GRAMPSWEB_DISABLE_TELEMETRY: boolean.optional(),
+        GRAMPSWEB_THUMBNAIL_CACHE_CONFIG: z.object().optional(),
+        GRAMPSWEB_REQUEST_CACHE_CONFIG: z.object().optional(),
+        GRAMPSWEB_PERSISTENT_CACHE_CONFIG: z.object().optional(),
+        GRAMPSWEB_CELERY_CONFIG: z.object().optional(),
+        GRAMPSWEB_REPORT_DIR: z.string().optional(),
+        GRAMPSWEB_EXPORT_DIR: z.string().optional(),
+        GRAMPSWEB_REGISTRATION_DISABLED: z.boolean().optional(),
+        GRAMPSWEB_DISABLE_TELEMETRY: z.boolean().optional(),
 
         /*
         // PostgreSQL backend database settings  Multitree will not be activated without a pull request, Postgres is not needed to a singletree setup.
@@ -67,40 +65,40 @@ const shape = object({
         */
 
         // OIDC authentication settings
-        GRAMPSWEB_OIDC_ENABLED: boolean.optional(),
-        GRAMPSWEB_OIDC_ISSUER: string.optional(),
-        GRAMPSWEB_OIDC_CLIENT_ID: string.optional(),
-        GRAMPSWEB_OIDC_CLIENT_SECRET: string.optional(),
-        GRAMPSWEB_OIDC_NAME: string.optional(),
-        GRAMPSWEB_OIDC_SCOPES: string.optional(),
-        GRAMPSWEB_OIDC_USERNAME_CLAIM: string.optional(),
-        GRAMPSWEB_OIDC_OPENID_CONFIG_URL: string.optional(),
-        GRAMPSWEB_OIDC_DISABLE_LOCAL_AUTH: boolean.optional(),
-        GRAMPSWEB_OIDC_AUTO_REDIRECT: boolean.optional(),
+        GRAMPSWEB_OIDC_ENABLED: z.boolean().optional(),
+        GRAMPSWEB_OIDC_ISSUER: z.string().optional(),
+        GRAMPSWEB_OIDC_CLIENT_ID: z.string().optional(),
+        GRAMPSWEB_OIDC_CLIENT_SECRET: z.string().optional(),
+        GRAMPSWEB_OIDC_NAME: z.string().optional(),
+        GRAMPSWEB_OIDC_SCOPES: z.string().optional(),
+        GRAMPSWEB_OIDC_USERNAME_CLAIM: z.string().optional(),
+        GRAMPSWEB_OIDC_OPENID_CONFIG_URL: z.string().optional(),
+        GRAMPSWEB_OIDC_DISABLE_LOCAL_AUTH: z.boolean().optional(),
+        GRAMPSWEB_OIDC_AUTO_REDIRECT: z.boolean().optional(),
 
         // Built-in OIDC providers
-        GRAMPSWEB_OIDC_GOOGLE_CLIENT_ID: string.optional(),
-        GRAMPSWEB_OIDC_GOOGLE_CLIENT_SECRET: string.optional(),
-        GRAMPSWEB_OIDC_MICROSOFT_CLIENT_ID: string.optional(),
-        GRAMPSWEB_OIDC_MICROSOFT_CLIENT_SECRET: string.optional(),
-        GRAMPSWEB_OIDC_GITHUB_CLIENT_ID: string.optional(),
-        GRAMPSWEB_OIDC_GITHUB_CLIENT_SECRET: string.optional(),
+        GRAMPSWEB_OIDC_GOOGLE_CLIENT_ID: z.string().optional(),
+        GRAMPSWEB_OIDC_GOOGLE_CLIENT_SECRET: z.string().optional(),
+        GRAMPSWEB_OIDC_MICROSOFT_CLIENT_ID: z.string().optional(),
+        GRAMPSWEB_OIDC_MICROSOFT_CLIENT_SECRET: z.string().optional(),
+        GRAMPSWEB_OIDC_GITHUB_CLIENT_ID: z.string().optional(),
+        GRAMPSWEB_OIDC_GITHUB_CLIENT_SECRET: z.string().optional(),
 
         // OIDC role mapping
-        GRAMPSWEB_OIDC_ROLE_CLAIM: string.optional(),
-        GRAMPSWEB_OIDC_GROUP_ADMIN: string.optional(),
-        GRAMPSWEB_OIDC_GROUP_OWNER: string.optional(),
-        GRAMPSWEB_OIDC_GROUP_EDITOR: string.optional(),
-        GRAMPSWEB_OIDC_GROUP_CONTRIBUTOR: string.optional(),
-        GRAMPSWEB_OIDC_GROUP_MEMBER: string.optional(),
-        GRAMPSWEB_OIDC_GROUP_GUEST: string.optional(),
+        GRAMPSWEB_OIDC_ROLE_CLAIM: z.string().optional(),
+        GRAMPSWEB_OIDC_GROUP_ADMIN: z.string().optional(),
+        GRAMPSWEB_OIDC_GROUP_OWNER: z.string().optional(),
+        GRAMPSWEB_OIDC_GROUP_EDITOR: z.string().optional(),
+        GRAMPSWEB_OIDC_GROUP_CONTRIBUTOR: z.string().optional(),
+        GRAMPSWEB_OIDC_GROUP_MEMBER: z.string().optional(),
+        GRAMPSWEB_OIDC_GROUP_GUEST: z.string().optional(),
 
         // AI features settings
-        GRAMPSWEB_LLM_BASE_URL: string.optional(),
-        GRAMPSWEB_LLM_MODEL: string.optional(),
-        GRAMPSWEB_VECTOR_EMBEDDING_MODEL: string.optional(),
-        GRAMPSWEB_LLM_MAX_CONTEXT_LENGTH: number.optional(),
-        GRAMPSWEB_LLM_SYSTEM_PROMPT: string.optional(),
+        GRAMPSWEB_LLM_BASE_URL: z.string().optional(),
+        GRAMPSWEB_LLM_MODEL: z.string().optional(),
+        GRAMPSWEB_VECTOR_EMBEDDING_MODEL: z.string().optional(),
+        GRAMPSWEB_LLM_MAX_CONTEXT_LENGTH: z.number().optional(),
+        GRAMPSWEB_LLM_SYSTEM_PROMPT: z.string().optional(),
     }).optional()
 })
 

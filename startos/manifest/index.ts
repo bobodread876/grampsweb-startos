@@ -4,13 +4,12 @@ export const manifest = setupManifest({
   id: 'grampsweb',
   title: 'Gramps Web',
   license: 'AGPLv3',
-  wrapperRepo: 'https://zlqaokaw5ctxbttex76nvq6ms36sebicucv6basmpwwhgxzjaxmsngid.onion/usr1/gramps-web-startos',
+  packageRepo: 'https://zlqaokaw5ctxbttex76nvq6ms36sebicucv6basmpwwhgxzjaxmsngid.onion/usr1/gramps-web-startos',
   upstreamRepo: 'https://github.com/gramps-project/gramps-web',
-  supportSite: 'https://www.grampsweb.org/development/dev/',
-  marketingSite: 'https://www.grampsweb.org/',
+  marketingUrl: 'https://www.grampsweb.org/',
   donationUrl: 'https://www.grampsweb.org/contribute/contribute/',
-  docsUrl:
-    'https://github.com/gramps-project/gramps-web-docs',
+  docsUrls:
+    ['https://github.com/gramps-project/gramps-web-docs'],
   description: {
     short: 'Gramps Web is a genealogical database editor.',
     long: 'Gramps Web is a modern, feature-packed, free & open source web app for browsing and collaboratively editing genealogical databases.',
