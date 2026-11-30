@@ -1,18 +1,18 @@
+import { seedOwner } from './owner'
 import { sdk } from '../sdk'
-import { setDependencies } from '../dependencies'
+import { dependencies } from '../dependencies'
 import { setInterfaces } from '../interfaces'
-import { versionGraph } from '../install/versionGraph'
+import { versionGraph } from '../versions'
 import { actions } from '../actions'
 import { restoreInit } from '../backups'
-import { setup } from './setup'
 
 export const init = sdk.setupInit(
   restoreInit,
   versionGraph,
+  seedOwner,
   setInterfaces,
-  setDependencies,
   actions,
-  setup,
+  dependencies,
 )
 
 export const uninit = sdk.setupUninit(versionGraph)

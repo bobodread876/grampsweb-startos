@@ -1,24 +1,45 @@
 import { sdk } from '../sdk'
-import { BuiltinOIDCconfig } from './builtinOIDC'
-import { Emailconfig } from './EmailSettings'
-import { LLMconfig } from './grampswebLLM'
-import { Miscellaneousconfig } from './miscellaneous'
-import { OIDCRoleconfig } from './oidcRoles'
-import { OIDCSettingsconfig } from './oidcSettings'
-import { setFlaskSecret } from './setFlaskSecret'
-import { setGrampsTree } from './setTreeString'
+import { settings, primaryUrl } from '../utils'
 
-//import { Postgresconfig } from './postgreSQLSettings'
-//import { MultiTreeconfig } from './multitreeSettings'
-
+const initialLogin = sdk.Action.withoutInput(
+  'initial-login',
+  async ({ effects }) => ({
+    name: 'Initial owner login',
+    description:
+      'Retrieve the password provided at installation. Use your chosen password after changing it in Gramps Web.',
+    warning: null,
+    allowedStatuses: 'any',
+    group: null,
+    visibility: (await settings.read((s) => s.initialPassword).const(effects))
+      ? 'enabled'
+      : 'hidden',
+  }),
+  async () => {
+    const entry = await settings.read().once()
+    if (!entry?.initialPassword)
+      throw new Error('Sign in with your existing Gramps Web account.')
+    return {
+      version: '1' as const,
+      title: 'Initial login for owner',
+      message: null,
+      result: {
+        type: 'group' as const,
+        value: [
+          {
+            type: 'single' as const,
+            name: 'Password',
+            description: null,
+            value: entry.initialPassword,
+            masked: true,
+            copyable: true,
+            qr: false,
+            launchable: false,
+          },
+        ],
+      },
+    }
+  },
+)
 export const actions = sdk.Actions.of()
-    .addAction(LLMconfig)
-    //.addAction(Postgresconfig)   // Only needed for Multitree
-    //.addAction(MultiTreeconfig)  // Multitree will not be active unless a pull request with proper command line options is submitted.
-    .addAction(Emailconfig)
-    .addAction(OIDCSettingsconfig)
-    .addAction(OIDCRoleconfig)
-    .addAction(BuiltinOIDCconfig)
-    .addAction(setFlaskSecret)
-    .addAction(setGrampsTree)
-    .addAction(Miscellaneousconfig)
+  .addAction(initialLogin)
+  .addAction(primaryUrl.action)

@@ -1,162 +1,180 @@
 import { sdk } from './sdk'
-import { redisPort, uiPort, grampsEnv } from './utils'
-import { celeryHealthCheck } from './utils/celeryLiveliness'
-import { store } from './fileModels/store.json'
-import { toStinglyTyped } from './utils'
+import { settings, primaryUrl } from './utils'
 
 export const main = sdk.setupMain(async ({ effects }) => {
-  /**
-   * ======================== Setup (optional) ========================
-   *
-   * In this section, we fetch any resources or run any desired preliminary commands.
-   */
-
-  const config = await store.read().const(effects)
-  if (!config) {
-    throw new Error('Store does not exist')
-  }
-
-  if (!config?.optionalEnv?.GRAMPSWEB_TREE) { throw new Error('Gramps Web Tree is not set. Set it under Required actions-> set Grampsweb Tree Name.') }
-  if (!config?.optionalEnv?.GRAMPSWEB_SECRET_KEY) { throw new Error('Flask Secret is not set. Set it under Required actions-> Create Flask Secret.') }
-
-  //const optionalEnv = toStinglyTyped(config.optionalEnv)
-  const grampswebEnv = { ...grampsEnv, ...toStinglyTyped(config.optionalEnv) }
-
-  console.info('Starting Gramps Web!')
-  console.info('Print out of Gramps Web Environment Variables')
-  console.info(JSON.stringify(grampswebEnv))
-
-  // Mounts Setup
+  const address = await primaryUrl.bestUsable(effects).const()
+  if (!address) throw new Error('Select a web address for Gramps Web.')
+  const config = await settings.read().const(effects)
   const mounts = sdk.Mounts.of()
     .mountVolume({
+      volumeId: 'store',
+      mountpoint: '/run/gramps-startos',
+      subpath: null,
+      readonly: true,
+    })
+    .mountVolume({
       volumeId: 'gramps-users',
-      subpath: null,         // If I move to one volume for backup and another for persist, then make a foldername in the subpath for this volume, the volumeid would change to backup or persist and then the subpath (users, media, ...) would be where the mountpoint is.
       mountpoint: '/app/users',
-      readonly: false,
-    }).mountVolume({
-      volumeId: 'gramps-index',
       subpath: null,
-      mountpoint: '/app/indexdir',
-      readonly: false,
-    }).mountVolume({
-      volumeId: 'gramps-thumb-cache',
-      subpath: null,
-      mountpoint: '/app/thumbnail_cache',
-      readonly: false,
-    }).mountVolume({
-      volumeId: 'gramps-cache',
-      subpath: null,
-      mountpoint: '/app/cache',
-      readonly: false,
-    }).mountVolume({
-      volumeId: 'gramps-secret',
-      subpath: null,
-      mountpoint: '/app/secret',
-      readonly: false,
-    }).mountVolume({
-      volumeId: 'gramps-db',
-      subpath: null,
-      mountpoint: '/root/.gramps/grampsdb',
-      readonly: false,
-    }).mountVolume({
-      volumeId: 'gramps-media',
-      subpath: null,
-      mountpoint: '/app/media',
-      readonly: false,
-    }).mountVolume({
-      volumeId: 'gramps-tmp',
-      subpath: null,
-      mountpoint: '/tmp',
       readonly: false,
     })
-
-  // Subcontainer Setup
-
-  const redisC = await sdk.SubContainer.of(
+    .mountVolume({
+      volumeId: 'gramps-secret',
+      mountpoint: '/app/secret',
+      subpath: null,
+      readonly: false,
+    })
+    .mountVolume({
+      volumeId: 'gramps-db',
+      mountpoint: '/root/.gramps/grampsdb',
+      subpath: null,
+      readonly: false,
+    })
+    .mountVolume({
+      volumeId: 'gramps-media',
+      mountpoint: '/app/media',
+      subpath: null,
+      readonly: false,
+    })
+    .mountVolume({
+      volumeId: 'gramps-backups',
+      mountpoint: '/app/backups',
+      subpath: null,
+      readonly: false,
+    })
+    .mountVolume({
+      volumeId: 'gramps-index',
+      mountpoint: '/app/indexdir',
+      subpath: null,
+      readonly: false,
+    })
+    .mountVolume({
+      volumeId: 'gramps-cache',
+      mountpoint: '/app/cache',
+      subpath: null,
+      readonly: false,
+    })
+    .mountVolume({
+      volumeId: 'gramps-tmp',
+      mountpoint: '/tmp',
+      subpath: null,
+      readonly: false,
+    })
+    .mountAssets({ subpath: null, mountpoint: '/opt/startos' })
+  const web = sdk.SubContainer.of(effects, { imageId: 'web' }, mounts, 'web')
+  const queue = sdk.SubContainer.of(
     effects,
-    { imageId: 'redis' },
+    { imageId: 'valkey' },
     sdk.Mounts.of(),
-    'grampsweb-redis',
+    'queue',
   )
-
-  const grampsC = await sdk.SubContainer.of(
-    effects,
-    { imageId: 'main' },
-    mounts,
-    'grampsweb',
-  )
-
-
-  /**
-   * ======================== Daemons ========================
-   *
-   * In this section, we create one or more daemons that define the service runtime.
-   *
-   * Each daemon defines its own health check, which can optionally be exposed to the user.
-   */
-  const daemons = sdk.Daemons.of(effects)
-    .addDaemon('redis', {
-      subcontainer: redisC,
+  const broker = 'redis://127.0.0.1:6379/0'
+  const env = {
+    GRAMPSWEB_TREE: config?.tree ?? 'Gramps Web',
+    GRAMPSWEB_BASE_URL: new URL(address).origin,
+    GRAMPSWEB_BACKUP_DIR: '/app/backups',
+    GRAMPSWEB_DISABLE_TELEMETRY: JSON.stringify(
+      config?.telemetryDisabled ?? true,
+    ),
+    GRAMPSWEB_REGISTRATION_DISABLED: JSON.stringify(
+      config?.registrationDisabled ?? false,
+    ),
+    GRAMPSWEB_CELERY_CONFIG__broker_url: broker,
+    GRAMPSWEB_CELERY_CONFIG__result_backend: broker,
+    GRAMPSWEB_RATELIMIT_STORAGE_URI: 'redis://127.0.0.1:6379/1',
+    GUNICORN_NUM_WORKERS: '2',
+  }
+  return sdk.Daemons.of(effects)
+    .addDaemon('queue', {
+      subcontainer: queue,
       exec: {
-        command: sdk.useEntrypoint(),
+        command: [
+          'valkey-server',
+          '--bind',
+          '127.0.0.1',
+          '--save',
+          '',
+          '--appendonly',
+          'no',
+        ],
       },
       ready: {
-        display: 'Redis Container',
+        display: null,
         fn: () =>
-          sdk.healthCheck.checkPortListening(effects, redisPort, {
-            successMessage: '',
-            errorMessage: '',
+          sdk.healthCheck.runHealthScript(['valkey-cli', 'ping'], queue, {
+            message: () => 'Queue ready',
+            errorMessage: 'Waiting for the queue',
           }),
       },
       requires: [],
     })
-    .addDaemon('grampsweb', {
-      subcontainer: grampsC,
+    .addOneshot('owner', {
+      subcontainer: web,
       exec: {
-        command: sdk.useEntrypoint(),
-        env: {
-          ...grampswebEnv,
-          DISPLAY: ''
-        },
+        command: sdk.useEntrypoint(['python3', '/opt/startos/ensure-owner.py']),
+        env,
       },
-      ready: {
-        display: 'Gramps Web',
-        fn: () =>
-          sdk.healthCheck.checkPortListening(effects, uiPort, {
-            successMessage: 'Gramps Web is ready',
-            errorMessage: 'Gramps Web is not ready',
-          }),
-      },
-      requires: ['redis'],
+      requires: ['queue'],
     })
-    .addDaemon('grampsweb-celery', {
-      subcontainer: grampsC,
+    .addDaemon('web', {
+      subcontainer: web,
+      exec: { command: sdk.useEntrypoint(), env },
+      ready: {
+        display: 'Family tree',
+        gracePeriod: 150000,
+        fn: () =>
+          sdk.healthCheck.runHealthScript(
+            [
+              'python3',
+              '-c',
+              "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=5).read(1)",
+            ],
+            web,
+            {
+              message: () => 'Gramps Web is ready.',
+              errorMessage: 'Waiting for Gramps Web.',
+            },
+          ),
+      },
+      requires: ['owner'],
+    })
+    .addDaemon('worker', {
+      subcontainer: web,
       exec: {
-        command: [
+        command: sdk.useEntrypoint([
           'celery',
           '-A',
           'gramps_webapi.celery',
           'worker',
           '--loglevel=INFO',
           '--concurrency=2',
-        ],
-        env: {
-          ...grampswebEnv
-        },
+          '--hostname=worker@grampsweb',
+        ]),
+        env,
       },
-      ready:
-      {
-        display: null,
-        fn: async () => {
-          // return await celeryHealthCheck()
-          return Promise.resolve({
-            result: 'success',
-            message: 'Celery backend is active.'
-          })
-        },
+      ready: {
+        display: 'Background jobs',
+        gracePeriod: 90000,
+        fn: () =>
+          sdk.healthCheck.runHealthScript(
+            [
+              'celery',
+              '--broker',
+              broker,
+              'inspect',
+              'ping',
+              '--destination',
+              'worker@grampsweb',
+              '--timeout',
+              '4',
+            ],
+            web,
+            {
+              message: () => 'The background worker is responding.',
+              errorMessage: 'The background worker did not respond.',
+            },
+          ),
       },
-      requires: ['redis', 'grampsweb'],
+      requires: ['web'],
     })
-
-  return daemons
 })

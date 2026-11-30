@@ -1,12 +1,13 @@
 import { sdk } from './sdk'
 
-export const { createBackup, restoreInit } = sdk.setupBackups(
-  async ({ effects }) => sdk.Backups.ofVolumes(
+export const { createBackup, restoreInit } = sdk.setupBackups(async () =>
+  sdk.Backups.ofVolumes(
+    'store',
     'gramps-users',
     'gramps-secret',
     'gramps-db',
     'gramps-media',
+    'gramps-backups',
+    'gramps-index',
   ),
 )
-
-// @TODO hook into filebrowser for volumes, Let someone pick a folder for media? can they edit it?

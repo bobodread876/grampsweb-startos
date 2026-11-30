@@ -1,57 +1,25 @@
-<p align="center">
-  <img src="icon.png" alt="Project Logo" width="21%">
-</p>
+# Gramps Web for StartOS
 
-## Gramps Web for StartOS
+Collaborate on a family tree, document relationships and sources, and attach scans and photographs. This StartOS package is based on squarmkt’s Gramps Web alpha. [Upstream](https://github.com/gramps-project/gramps-web) · [Original StartOS port](https://git.disroot.org/squarmkt/gramps-startos) · [User instructions](instructions.md)
 
-A Gramps Web implementation for StartOS:
+## Runtime and dependencies
 
-# Gramps Web &ndash; Frontend
+The package uses the upstream Gramps Web image on x86_64 and aarch64. The web process and Celery worker share files and communicate with a private Valkey process bound to loopback. StartOS supplies HTTPS for the web interface on internal port 5000. No external database, email account or subscription is required. The initial package supports one tree and local user accounts.
 
-Welcome to **Gramps Web**, a modern, feature-packed, free & open source web app for browsing and collaboratively editing genealogical databases. Fully interoperable with the [Gramps](https://gramps-project.org) desktop application, Gramps Web brings your family history to the web, making it accessible from anywhere and easy to share.
+## Setup and actions
 
+StartOS generates a random initial password on installation. An initialization step creates the owner before the web listener starts. **Initial owner login** reveals the original password to the StartOS administrator. Change it in Gramps Web after signing in. **Set web address** selects the address used in generated links.
 
-## What is Gramps Web?
+## Storage, health and recovery
 
-**Gramps Web** is a web based application, ideally suited for collaborating with others to build your family tree together. It can be accessed from any mobile or portable web-enabled device. Gramps Web is free & open source software, with the privacy and control of your data a top priority.
+The tree database, user database, authentication secret, original media, search index, stored tree backups and StartOS settings have persistent volumes. The settings file holds the initial login and selected address. StartOS backups include these volumes. Temporary files and generated reports can be recreated. Restrict access to backup drives because the tree can contain private records and original documents.
 
-Gramps Web is designed to be a companion to [Gramps Desktop](https://gramps-project.org), the leading open source genealogy desktop application.
+The **Family tree** check requests the web interface. **Background jobs** pings the named Celery worker through Valkey. If imports or exports stop progressing, check that worker status and the service log before submitting the same job again.
 
-Key highlights of Gramps Web include:
+## Building
 
-- 🌐 **Access Anywhere:** Browse and edit your family tree on any web-enabled device.
-- 🤝 **Collaborative Features:** Share and collaborate with family members in real-time.
-- 🔒 **Privacy First:** Advanced privacy controls ensure your data stays secure.
-- 🗺️ **Interactive Visualizations:** Family tree charts, dynamic maps, and more.
-- 🧩 **Bi-Directional Sync:** Seamlessly sync data between Gramps Web and Gramps Desktop.
+Develop inside a StartOS packaging workspace. Run `npm ci`, then `make x86` and `make arm`. The original packaging history is retained.
 
-[Learn More at grampsweb.org ➡️](https://www.grampsweb.org/)
+### Upgrading squarmkt’s alpha
 
-
-## Features at a Glance
-
-- **Interactive Family Tree Charts:** Explore ancestor, descendant, fan, and hourglass charts with ease.
-- **Powerful Mapping Tools:** Visualize places on interactive maps, including custom overlays for historical maps.
-- **Integrated Blog:** Document your research in story format with images, all stored in the Gramps database.
-- **Advanced Search:** Search all record types with support for wildcards and logical operators.
-- **DNA & Chromosome Tools:** View DNA matches and analyze chromosome data.
-- **AI Chat Assistant:** Chat with your family tree, in your native language, powered by AI.
-- **Full Customization & Internationalization:** Switch between 40+ languages and export your data any time.
-
-## StartOS Specifics
-
-This implimentation uses the built in sqlite database for handling data, it may not work well with very large family trees.
-
-## Building from source
-
-1. Set up your [environment](https://staging.docs.start9.com/packaging-guide/environment-setup.html).
-
-1. Clone this repository and `cd` into it.
-
-1. run `make`.
-
-1. The resulting `.s9pk` can be side loaded into StartOS.
-
-@TODO
-
-Option allowing filebrowser location for media?
+The direct upgrade covers `26.2.0:0-alpha` with a named local SQLite tree, local accounts and the default media location. The package retains the selected tree, accounts and media. Sign in with your existing password. See the [upgrade instructions](instructions.md#upgrading-the-february-alpha) for the backup steps and configuration limits.

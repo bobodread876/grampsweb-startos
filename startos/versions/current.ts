@@ -1,0 +1,21 @@
+import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
+
+import { fromDisrootAlpha } from './disrootAlpha'
+
+export const current = VersionInfo.of({
+  version: '26.11.3:0',
+  releaseNotes: {
+    en_US: 'Initial release for StartOS',
+    es_ES: 'Lanzamiento inicial para StartOS',
+    de_DE: 'Erstveröffentlichung für StartOS',
+    pl_PL: 'Pierwsze wydanie dla StartOS',
+    fr_FR: 'Version initiale pour StartOS',
+  },
+  migrations: {
+    up: IMPOSSIBLE,
+    down: IMPOSSIBLE,
+    other: {
+      '=26.2.0:0-alpha': { up: fromDisrootAlpha },
+    },
+  },
+})

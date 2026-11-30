@@ -1,27 +1,23 @@
-import { sdk } from './sdk';
-import { uiPort } from './utils';
+import { sdk } from './sdk'
+import { uiPort } from './utils'
 
-export const setInterfaces = sdk.setupInterfaces(
-  async ({ effects }) => {
-    const uiMulti = sdk.MultiHost.of(effects, 'ui-multi');
-    const uiMultiOrigin = await uiMulti.bindPort(uiPort, {
-      protocol: 'http',
-    });
-
-    const grampsweb = sdk.createInterface(effects, {
-      name: 'Gramps Web',
-      id: 'grampsweb',
-      description: 'Gramps Web interface',
-      type: 'ui',
-      masked: false,
-      schemeOverride: null,
-      username: null,
-      path: '',
-      query: {},
-    });
-
-    return [
-      await uiMultiOrigin.export([grampsweb]),
-    ];
-  }
-);
+export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
+  const host = await sdk.MultiHost.of(effects, 'web').bindPort(uiPort, {
+    protocol: 'http',
+  })
+  return [
+    await host.export([
+      sdk.createInterface(effects, {
+        id: 'web',
+        name: 'Gramps Web',
+        description: 'Open the family tree.',
+        type: 'ui',
+        masked: false,
+        schemeOverride: null,
+        username: null,
+        path: '',
+        query: {},
+      }),
+    ]),
+  ]
+})
